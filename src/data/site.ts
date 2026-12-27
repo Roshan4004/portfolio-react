@@ -12,63 +12,87 @@ export const profile = {
   cv: '/RoshanGautam-BackendEngineer.pdf',
 };
 
-export type Role = {
-  id: string;
-  title: string;
+export type Job = {
   org: string;
   url?: string;
-  period: string;
-  points: string[];
+  project?: string; // slug of the related project page
+  year?: string; // big label on the timeline, only where a new year starts
+  roles: { title: string; period: string; points: string[] }[];
 };
 
-export const roles: Role[] = [
+export const jobs: Job[] = [
   {
-    id: 'fabgen-lead',
-    title: 'Lead Developer',
     org: 'thefabgen',
     url: 'https://thefabgen.com',
-    period: 'Oct 2025 – Present',
-    points: [
-      'Run and improve the platform: features, book and music releases, hosting.',
-      'Moved the backend from Strapi Cloud to AWS with EC2, Nginx, HTTPS and PM2.',
+    project: 'thefabgen',
+    year: 'Now',
+    roles: [
+      {
+        title: 'Lead Developer',
+        period: 'Oct 2025 – Present',
+        points: [
+          'Backend moved from Strapi Cloud to AWS EC2',
+          'Nginx, PM2 and HTTPS with automatic certificate renewal',
+          'Contribution form with Google Docs and Sheets integration',
+          'AWS resource and cost management',
+        ],
+      },
+      {
+        title: 'Full-Stack Developer',
+        period: 'May 2025 – Sep 2025',
+        points: ['React frontend and Strapi backend', 'Submission form with video upload', 'Mailchimp draft for every new blog'],
+      },
     ],
   },
   {
-    id: 'xano',
-    title: 'Backend Developer, contract',
-    org: 'Manufacturing SaaS',
-    period: 'Oct 2025 – May 2026',
-    points: ['Permissions by plant, location and zone, one shared approval engine, and token rotation, built in Xano.'],
+    org: 'Manufacturing SaaS, contract',
+    project: 'xano-backend',
+    year: '2025',
+    roles: [
+      {
+        title: 'Backend Architect',
+        period: 'Oct 2025 – May 2026',
+        points: ['Hierarchical RBAC: plant, location, zone, equipment', 'Central approval engine', 'Session management and token rotation'],
+      },
+    ],
   },
   {
-    id: 'fabgen-build',
-    title: 'Full-Stack Developer',
-    org: 'thefabgen',
-    url: 'https://thefabgen.com',
-    period: 'May 2025 – Sep 2025',
-    points: ['Built the whole site: React frontend, Strapi backend, blog and a contribution form with video upload.'],
+    org: 'Trading automation, contract',
+    project: 'ai-trading',
+    roles: [
+      {
+        title: 'AI/ML Developer',
+        period: 'Feb 2025 – Jan 2026',
+        points: ['MT5, Finnhub and SEC data pipelines', 'Price prediction with LSTM and iTransformer'],
+      },
+    ],
   },
   {
-    id: 'trading',
-    title: 'AI Developer, contract',
-    org: 'Trading automation',
-    period: 'Feb 2025 – Jan 2026',
-    points: ['Pipelines that bring MT5, Finnhub and SEC data together for analysis and signals.'],
+    org: 'AI chatbots, contract',
+    year: '2024',
+    roles: [
+      {
+        title: 'Python Developer',
+        period: 'May 2024 – Oct 2024',
+        points: ['RAG pipeline for context retrieval', 'Chatbot backend with the OpenAI API'],
+      },
+    ],
   },
   {
-    id: 'chatbots',
-    title: 'Python Developer, contract',
-    org: 'AI chatbots',
-    period: 'May 2024 – Oct 2024',
-    points: ['Chatbots that look up the right context before they answer, using RAG and OpenAI.'],
-  },
-  {
-    id: 'dowell',
-    title: 'Backend Developer, then Backend Group Lead',
     org: 'Dowell Research UK',
     url: 'https://dowellresearch.uk',
-    period: 'Aug 2022 – Apr 2024',
-    points: ['Joined as a junior and was promoted to lead. Built the authentication system and REST APIs, and guided other developers.'],
+    year: '2022',
+    roles: [
+      {
+        title: 'Backend Group Lead',
+        period: 'Aug 2022 – Apr 2024',
+        points: [
+          'Promoted from Junior Developer to Backend Group Lead',
+          'Authentication system and REST APIs with Django and PostgreSQL',
+          'Guided a team of backend developers',
+        ],
+      },
+    ],
   },
 ];
 
