@@ -431,7 +431,7 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
   :global(.side) .exp ol > li + li { border: 0; padding: 0; }
   :global(.side) .exp ol > li > div { max-width: none; padding: 0; gap: 5svh; }
   :global(.side) .job { grid-template-columns: 24vw minmax(0, 1fr); column-gap: 3vw; } :global(.side) .job .points { gap: .55em; padding-top: .15em; }
-  :global(.side) .yr { display: block; font-family: var(--head); font-weight: var(--head-w); letter-spacing: var(--head-track); font-size: 8vw; line-height: .8; color: #dcdcdc; white-space: nowrap; } :global(.side) .word { font-size: 6.8vw; }
+  :global(.side) .yr { display: block; font-family: var(--head); font-weight: var(--head-w); letter-spacing: var(--head-track); font-size: 8vw; line-height: .8; color: #dcdcdc; -webkit-text-stroke: .07em #1a1a1a; paint-order: stroke fill; white-space: nowrap; } :global(.side) .word { font-size: 6.8vw; }
   :global(.side) .exp > .spot { --s: min(11svh, 5.5vw); left: calc(var(--p) + var(--yr) + var(--rail) / 2 - var(--s) / 2); right: auto; width: var(--s); height: var(--s); }
   :global(.side) .exp .first { top: 34svh; } :global(.side) .exp .last { bottom: 14svh; }
 
