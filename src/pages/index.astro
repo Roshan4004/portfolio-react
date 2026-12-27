@@ -7,11 +7,10 @@ import fabCover from '../assets/projects/fabgen-cover.webp';
 import nepCover from '../assets/projects/neptravelblog-cover.webp';
 import { subtitles } from '../data/avatar';
 import futsalLogo from '../assets/projects/bookmyfutsal-logo.webp';
-import { profile, roles, projects, quote, education, skills } from '../data/site';
+import { profile, roles, projects, education, skills } from '../data/site';
 const { bookmyfutsal: bmf, xano, fabgen, studymitra, drive, neptravel } = projects;
 
 const [first, last] = profile.name.split(' ');
-const words = quote.text.replace(/\.$/, '').split(' ');
 // x, height, width, colour of each person in the FabGen crowd
 const crowd: [number, number, number, string][] = [
   [30, 120, 130, '#cfcfcf'], [140, 180, 150, '#000'], [310, 105, 120, '#8f8f8f'], [425, 160, 140, '#cfcfcf'], [575, 125, 150, '#000'],
@@ -151,10 +150,6 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
           <div class="art all">
           <div class="court">
             <div class="pic" style={`--r:${fabCover.width / fabCover.height}`}><Image class="shot" loading="eager" src={fabCover} alt="thefabgen home page: Hey Fabs! You're here on earth to do BIG things." widths={[500, 900, 1366]} quality={90} sizes="(max-width: 56rem) 80vw, 43vw" /></div>
-            <figure>
-              <blockquote>“{words.slice(0, -1).join(' ')} <span class="keep">{words.at(-1)}”<i class="spot stop" data-spot></i></span></blockquote>
-              <figcaption>{quote.by}</figcaption>
-            </figure>
           </div>
           <svg class="crowd" viewBox="0 0 1440 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
             {crowd.map(([x, h, w, c]) => (
@@ -184,7 +179,7 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
           <div class="in">
             <h2>Where I’ve worked</h2>
             <ol>
-              {roles.map((r, i) => (
+              {roles.map((r) => (
                 <li>
                   <span class="yr" aria-hidden="true">{mark[r.id]}</span>
                   <div>
@@ -192,7 +187,6 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
                   <h3>{r.title}</h3>
                   <p class="org">{r.url ? <a class="link" href={r.url}>{r.org}</a> : r.org}</p>
                   {r.points.map((t) => <p>{t}</p>)}
-                  {i === 0 && <figure class="said"><blockquote>“{words.join(' ')}”</blockquote><figcaption>{quote.by}</figcaption></figure>}
                   </div>
                 </li>
               ))}
@@ -300,13 +294,8 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
   .zone > div { display: flex; gap: .6rem; align-items: flex-end; } .zone svg { width: 5.5rem; display: block; }
   .zone span { display: block; font-weight: 650; margin-block: .5rem .9rem; } .zone:not(.on) span { color: #9a9a9a; }
 
-  figure { margin-top: clamp(1.1rem, 3svh, 2.5rem); }
-  blockquote { background: #000; color: #fff; border-radius: 2rem; padding: clamp(1.1rem, 2.6svh, 1.6rem) 1.4rem; font-size: clamp(1.1rem, 2.5svh, 1.3rem); line-height: 1.35; }
-  figcaption { margin-top: 1rem; font-weight: 600; }
-  .spot.stop { display: inline-block; width: .5em; height: .5em; margin-left: .14em; vertical-align: baseline; }
 
-  .keep { white-space: nowrap; }
-  /* Phones: the cover only. The quote moves under the job on the experience page */
+  /* Phones: the cover only */
   .all { flex: 1; display: flex; flex-direction: column; position: relative; } .fab .pic { min-height: 6.5rem; } .fab .shot { border-radius: 1rem; }
   .grey { background: #e4e4e4; }
   .links { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; }
@@ -324,8 +313,7 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
   .sound { position: absolute; right: .5rem; top: .5rem; display: flex; align-items: center; justify-content: center; gap: .5rem; width: 2.75rem; height: 2.75rem; min-height: 0; padding: 0; font-size: 1rem; white-space: nowrap; cursor: pointer; }
   .sound .on, .sound[data-on] .off { display: none; } .sound[data-on] .on { display: inline; }
   .sound span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .crowd, .fab figure { display: none; } .floor { position: absolute; left: 0; bottom: 0; }
-  .said { margin-top: 1.2rem; }
+  .crowd { display: none; } .floor { position: absolute; left: 0; bottom: 0; }
   :global(.side) .crowd { display: block; position: absolute; right: 0; bottom: 0; width: 50vw; height: 8vw; }
 
   /* Phones: swipe through the cards. The next card peeks in from the right. */
@@ -363,12 +351,12 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
   :global(.side) h2 { font-size: min(6vw, 11svh); line-height: .98; margin-bottom: 3svh; }
   :global(.side) h2:has(+ .when) { margin-bottom: 1.4svh; } :global(.side) .panel .in .when { font-size: clamp(1.05rem, min(1.35vw, 2.6svh), 1.6rem); margin-bottom: 2.4svh; }
   :global(.side) h3 { font-size: 1.35em; }
-  :global(.side) .spot:not(.stop) { width: 13svh; height: 13svh; }
+  :global(.side) .spot { width: 13svh; height: 13svh; }
 
   /* The name on two lines fills the left, the words sit on the right */
   :global(:root.side) { --name: min(17.5vw, 31svh); }
   :global(.side) .name { padding-top: 21svh; }
-  :global(.side) .name > .spot:not(.stop) { right: var(--p); width: min(14svh, 7.5vw); height: min(14svh, 7.5vw); }
+  :global(.side) .name > .spot { right: var(--p); width: min(14svh, 7.5vw); height: min(14svh, 7.5vw); }
   :global(.side) .name .in { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 4vw; }
   :global(.side) .slot { grid-row: 1 / span 4; line-height: .92; } :global(.side) .slot span { display: block; }
   :global(.side) .role { font-size: clamp(2rem, min(3.7vw, 7.4svh), 4.6rem); line-height: 1; margin-top: 2svh; }
@@ -388,24 +376,21 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
   :global(.side) .shot { width: min(100cqw, 100cqh * var(--r), 52svh * var(--r)); }
   :global(.side) .duel { padding: 0 1vw; justify-content: space-around; }
   :global(.side) .who { width: min(9vw, 17svh); }
-  :global(.side) .duel .spot:not(.stop) { width: min(5.5vw, 10svh); height: min(5.5vw, 10svh); }
+  :global(.side) .duel .spot { width: min(5.5vw, 10svh); height: min(5.5vw, 10svh); }
   :global(.side) .zones { padding: 0; margin: 0; grid-template-columns: 1fr 1fr; align-items: end; gap: 3vw; }
-  :global(.side) .zone .spot:not(.stop) { width: min(5.5vw, 10svh); height: min(5.5vw, 10svh); margin-inline: auto; }
+  :global(.side) .zone .spot { width: min(5.5vw, 10svh); height: min(5.5vw, 10svh); margin-inline: auto; }
   :global(.side) .zone span { text-align: center; margin-block: 1svh 1.5svh; }
   :global(.side) .zone > div { gap: .6vw; justify-content: center; } :global(.side) .zone svg { width: min(5vw, 9svh); }
 
-  :global(.side) .all { position: absolute; inset: 0; } :global(.side) .floor, :global(.side) .said { display: none; }
+  :global(.side) .all { position: absolute; inset: 0; } :global(.side) .fab .floor { left: 42.5vw; width: min(5.5vw, 10svh); height: min(5.5vw, 10svh); }
   :global(.side) .blog { display: block; width: 100%; height: auto; border-radius: 1rem; }
   :global(.side) .talk { position: absolute; right: 0; bottom: 6svh; width: min(24vw, 46svh); height: min(24vw, 46svh); margin: 0; flex: none; }
   :global(.side) .talk .shot { width: 100%; } :global(.side) .talk video { box-shadow: 0 0 0 .5rem #e4e4e4; }
   :global(.side) .nep .art { z-index: 2; } :global(.side) .nep h2 { white-space: nowrap; max-width: none; }
   :global(.side) .tag { font-size: clamp(.75rem, .85vw, 1rem); } :global(.side) .sub { inset: auto .8rem .9rem; font-size: clamp(.85rem, 1.15vw, 1.4rem); }
   :global(.side) .nepball { display: block; left: 3vw; }
-  :global(.side) .fab .court { width: min(43vw, 96svh); bottom: calc(8vw + 3svh); } :global(.side) .fab .pic { flex: 0 1 calc(min(43vw, 96svh) / 2); margin-bottom: 2.6svh; min-height: 0; }
-  :global(.side) .fab .shot { width: min(100cqw, 100cqh * var(--r)); } :global(.side) .fab figure { display: block; }
-  :global(.side) figure { margin: 0; }
-  :global(.side) .fab blockquote { background: none; color: inherit; padding: 0; border-radius: 0; font-weight: 600; font-size: clamp(1.1rem, min(1.6vw, 3.1svh), 2rem); }
-  :global(.side) .fab figcaption { margin-top: 1svh; font-weight: 500; color: #5c5c5c; }
+  :global(.side) .fab .court { width: min(43vw, 96svh); top: 14svh; bottom: calc(8vw + 4svh); } :global(.side) .fab .pic { margin: 0; align-items: center; }
+  :global(.side) .fab .shot { width: min(100cqw, 100cqh * var(--r)); }
 
   :global(.side) .small ul { display: grid; margin-inline: 0; padding-inline: 0; overflow: visible; grid-template-columns: repeat(2, minmax(0, 30vw)); gap: 1.6vw; margin-top: 4svh; font-size: 1.08em; }
   :global(.side) .small li { border-radius: 2.6em; padding: 1.8em; min-height: 44svh; }
@@ -418,7 +403,7 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
   :global(.side) .exp li + li { border: 0; padding: 0; }
   :global(.side) .exp li > div { max-width: none; padding: 0; font-size: 1.08em; }
   :global(.side) .yr { display: block; font-family: var(--head); font-weight: var(--head-w); letter-spacing: var(--head-track); font-size: 9.5vw; line-height: .8; color: #dcdcdc; white-space: nowrap; }
-  :global(.side) .exp > .spot:not(.stop) { right: 9vw; width: 15svh; height: 15svh; }
+  :global(.side) .exp > .spot { right: 9vw; width: 15svh; height: 15svh; }
   :global(.side) .exp .first { top: 34svh; } :global(.side) .exp .last { bottom: 10svh; }
 
   :global(.side) .contact .in { grid-template-columns: 1fr auto; align-items: center; gap: 6vw; height: calc(100% - 5rem); }

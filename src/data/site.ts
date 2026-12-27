@@ -25,7 +25,7 @@ export const roles: Role[] = [
   {
     id: 'fabgen-lead',
     title: 'Lead Developer',
-    org: 'The Fabulous Generation',
+    org: 'thefabgen',
     url: 'https://thefabgen.com',
     period: 'Oct 2025 – Present',
     points: [
@@ -43,7 +43,7 @@ export const roles: Role[] = [
   {
     id: 'fabgen-build',
     title: 'Full-Stack Developer',
-    org: 'The Fabulous Generation',
+    org: 'thefabgen',
     url: 'https://thefabgen.com',
     period: 'May 2025 – Sep 2025',
     points: ['Built the whole site: React frontend, Strapi backend, blog and a contribution form with video upload.'],
@@ -97,15 +97,15 @@ export const projects = {
     tech: 'Xano, XanoScript, REST APIs',
   },
   fabgen: {
-    title: 'The Fabulous Generation',
+    title: 'thefabgen',
     when: 'May 2025 – Present',
-    line: 'Lead developer of a community platform for people born 1988 to 1997.',
+    line: 'Blog website where readers can also send in their own stories and videos.',
     points: [
-      'Strapi headless CMS and REST API',
-      'Story and video submissions, up to 100 MB',
-      'Migration from Strapi Cloud to AWS EC2 with Nginx and HTTPS',
+      'Strapi CMS that drafts a Mailchimp campaign for every new blog',
+      'Scroll animations with React and Framer Motion',
+      'Backend moved from Strapi Cloud to AWS EC2',
     ],
-    tech: 'React, Strapi, Mailchimp, AWS EC2',
+    tech: 'React, Strapi, Node.js, Nginx',
     live: 'https://thefabgen.com',
   },
   studymitra: {
@@ -133,11 +133,6 @@ export const projects = {
     code: 'https://github.com/Roshan4004/NepalTravelBlog',
     live: 'https://neptravelblog.pythonanywhere.com',
   },
-};
-
-export const quote = {
-  text: 'This platform perfectly captures the vibe of our generation. The scroll animations are beautiful and the backend makes managing our blog and user submissions effortless.',
-  by: 'AnneMarie, founder of The Fabulous Generation',
 };
 
 export const education = [
