@@ -1,3 +1,4 @@
+import { subtitles, visemes } from '../data/avatar';
 // Page changes work like FabGen: the old page stays pinned and its content shrinks
 // while the next page slides over it. On wide screens the work pages come in from
 // the right and the others from below. On phones everything goes down.
@@ -126,6 +127,38 @@ function corners(fromRight: boolean, away: number) {
   return fromRight ? `${r}px 0 0 ${r}px` : `${r}px ${r}px 0 0`;
 }
 
+// The avatar video runs only while its page is on screen. Sound starts on the button
+const video = document.querySelector<HTMLVideoElement>('[data-talk]');
+const sound = document.querySelector<HTMLButtonElement>('[data-sound]');
+const said = { lang: document.querySelector('[data-lang]'), viseme: document.querySelector('[data-viseme]'), sub: document.querySelector('[data-sub]') };
+let talking = false;
+// Shows the words and the mouth shape that belong to this moment of the video
+function follow() {
+  if (!video || !talking) return;
+  const t = video.currentTime, line = subtitles.findLast((s) => s[0] <= t) ?? subtitles[0], mouth = visemes.findLast((v) => v[0] <= t) ?? visemes[0];
+  const put = (el: Element | null, text: string) => { if (el && el.textContent !== text) el.textContent = text; };
+  put(said.lang, line[1]); put(said.sub, line[2]);
+  put(said.viseme, 'viseme_' + mouth[1]);
+  requestAnimationFrame(follow);
+}
+function talk(page: HTMLElement) {
+  const on = !!video && page.contains(video);
+  if (!video || on === talking) return;
+  talking = on;
+  if (on) requestAnimationFrame(follow);
+  if (on) { if (!calm.matches) video.play().catch(() => {}); } else { video.pause(); mute(true); }
+}
+function mute(quiet: boolean) {
+  if (!video || !sound) return;
+  video.muted = quiet;
+  sound.querySelector('span')!.textContent = quiet ? 'Play sound' : 'Mute';
+  sound.toggleAttribute('data-on', !quiet);
+}
+sound?.addEventListener('click', () => {
+  if (!video) return;
+  if (video.muted) { video.currentTime = 0; mute(false); video.play().catch(() => mute(true)); } else mute(true);
+});
+
 function draw(pos: number) {
   let now = 0;
   pages.forEach((p, k) => {
@@ -187,12 +220,13 @@ function draw(pos: number) {
 
   if (pos >= max - 2) now = pages.length - 1;
   pages.forEach((p, k) => p.el.classList.toggle('here', k === now));
+  talk(pages[now].el);
   if (!side) {
     // The bar takes the colour of the page under it
     let top = 0;
     pages.forEach((p, k) => { if (k && pos + 32 >= p.rest) top = k; });
     const dark = pages[top].el.classList.contains('dark');
-    const tone = Math.round(255 * (1 - covered(top, pos) * 0.45));
+    const tone = Math.round((pages[top].el.classList.contains('grey') ? 228 : 255) * (1 - covered(top, pos) * 0.45));
     bar.classList.toggle('on-dark', dark);
     bar.style.background = dark || calm.matches ? '' : `rgb(${tone},${tone},${tone})`;
   }

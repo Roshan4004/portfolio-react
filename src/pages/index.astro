@@ -4,6 +4,8 @@ import Base from '../layouts/Base.astro';
 import photo from '../assets/roshan-suit.jpg';
 import xanoCover from '../assets/projects/xano-cover.webp';
 import fabCover from '../assets/projects/fabgen-cover.webp';
+import nepCover from '../assets/projects/neptravelblog-cover.webp';
+import { subtitles } from '../data/avatar';
 import futsalLogo from '../assets/projects/bookmyfutsal-logo.webp';
 import { profile, roles, projects, quote, education, skills } from '../data/site';
 const { bookmyfutsal: bmf, xano, fabgen, studymitra, drive, neptravel } = projects;
@@ -114,6 +116,29 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
           </div>
         </section>
 
+        <section data-from="right" data-hold class="panel proj grey nep" data-shrink=".5">
+          <div class="in">
+            <h2>{neptravel.title}</h2>
+            <p class="when">{neptravel.when}</p>
+            <p>{neptravel.line}</p>
+            <ul class="points">{neptravel.points.map((t) => <li>{t}</li>)}</ul>
+            <p class="dim">{neptravel.tech}</p>
+            <p class="links"><a class="link" href={neptravel.live}>Open the blog</a><a class="link" href={neptravel.code}>Read the code</a></p>
+          </div>
+          <div class="art court">
+            <Image class="blog" loading="eager" src={nepCover} alt="NepTravelBlog home page with daily AI travel posts" widths={[600, 1000, 1854]} quality={85} sizes="43vw" />
+            <div class="pic talk" style="--r:1">
+              <div class="shot">
+                <video data-talk src="/media/avatar-lipsync.mp4" poster="/media/avatar-lipsync.webp" width="640" height="640" muted loop playsinline preload="none" aria-label="3D avatar reading a post about Lumbini, in English and then in Nepali"></video>
+                <button type="button" class="btn sound" data-sound><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.5z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18.200 6.500a8 8 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg><span>Play sound</span></button>
+                <p class="tag" aria-hidden="true"><b data-lang>English</b><span data-viseme>viseme_PP</span></p>
+                <p class="sub" aria-hidden="true"><span data-sub>{subtitles[0][2]}</span></p>
+              </div>
+            </div>
+            <i class="spot floor nepball" data-spot></i>
+          </div>
+        </section>
+
         <section data-from="right" data-hold class="panel proj fab" data-shrink=".46">
           <div class="in">
             <h2>{fabgen.title}</h2>
@@ -147,7 +172,7 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
           <div class="in">
             <h2>Smaller things I made</h2>
             <ul>
-              {[studymitra, drive, neptravel].map((p) => (
+              {[studymitra, drive].map((p) => (
                 <li><svg class="eyes" viewBox="0 0 110 50" aria-hidden="true"><g fill="#000"><circle cx="25" cy="25" r="25" /><circle cx="85" cy="25" r="25" /></g><g fill="#fff"><circle cx="17" cy="33" r="11" /><circle cx="77" cy="33" r="11" /></g></svg><h3>{p.title}</h3><p>{p.line}</p><a class="link" href={p.code}>Read the code<span class="sr-only"> of {p.title}</span></a></li>
               ))}
             </ul>
@@ -283,6 +308,22 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
   .keep { white-space: nowrap; }
   /* Phones: the cover only. The quote moves under the job on the experience page */
   .all { flex: 1; display: flex; flex-direction: column; position: relative; } .fab .pic { min-height: 6.5rem; } .fab .shot { border-radius: 1rem; }
+  .grey { background: #e4e4e4; }
+  .links { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; }
+  .blog { display: none; } .talk .shot { position: relative; } .talk video { display: block; width: 100%; height: auto; border-radius: 1.2rem; background: #000; }
+  .talk p { margin: 0; max-width: none; color: #fff; pointer-events: none; }
+  .tag { position: absolute; left: .5rem; top: .5rem; display: grid; font-size: .75rem; line-height: 1.25; background: #000; border-radius: .6rem; padding: .3rem .55rem; } .tag b { color: var(--ball, #ffb000); }
+  .sub { position: absolute; inset: auto .4rem .5rem; text-align: center; font-size: .85rem; line-height: 1.5; font-weight: 600; } .sub span { background: rgb(0 0 0 / .82); padding: .15em .45em; border-radius: .35em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  /* No lang="ne" on this: Noto then splits joined letters such as the one in Buddha */
+  .sub span { font-family: var(--text), 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', sans-serif; }
+  /* Small phones: the words stand beside the avatar, so nothing covers the face */
+  @container (min-aspect-ratio: 3/2) {
+    .tag, .sub { inset: 0 auto auto calc(100cqh - 100cqw); width: calc(100cqw - 100cqh - .8rem); }
+    .tag { width: auto; } .sub { top: 2.9rem; text-align: left; line-height: 1.3; } .talk .sub { color: #000; } .sub span { background: none; padding: 0; }
+  }
+  .sound { position: absolute; right: .5rem; top: .5rem; display: flex; align-items: center; justify-content: center; gap: .5rem; width: 2.75rem; height: 2.75rem; min-height: 0; padding: 0; font-size: 1rem; white-space: nowrap; cursor: pointer; }
+  .sound .on, .sound[data-on] .off { display: none; } .sound[data-on] .on { display: inline; }
+  .sound span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .crowd, .fab figure { display: none; } .floor { position: absolute; left: 0; bottom: 0; }
   .said { margin-top: 1.2rem; }
   :global(.side) .crowd { display: block; position: absolute; right: 0; bottom: 0; width: 50vw; height: 8vw; }
@@ -354,13 +395,19 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
   :global(.side) .zone > div { gap: .6vw; justify-content: center; } :global(.side) .zone svg { width: min(5vw, 9svh); }
 
   :global(.side) .all { position: absolute; inset: 0; } :global(.side) .floor, :global(.side) .said { display: none; }
+  :global(.side) .blog { display: block; width: 100%; height: auto; border-radius: 1rem; }
+  :global(.side) .talk { position: absolute; right: 0; bottom: 6svh; width: min(24vw, 46svh); height: min(24vw, 46svh); margin: 0; flex: none; }
+  :global(.side) .talk .shot { width: 100%; } :global(.side) .talk video { box-shadow: 0 0 0 .5rem #e4e4e4; }
+  :global(.side) .nep .art { z-index: 2; } :global(.side) .nep h2 { white-space: nowrap; max-width: none; }
+  :global(.side) .tag { font-size: clamp(.75rem, .85vw, 1rem); } :global(.side) .sub { inset: auto .8rem .9rem; font-size: clamp(.85rem, 1.15vw, 1.4rem); }
+  :global(.side) .nepball { display: block; left: 3vw; }
   :global(.side) .fab .court { width: min(43vw, 96svh); bottom: calc(8vw + 3svh); } :global(.side) .fab .pic { flex: 0 1 calc(min(43vw, 96svh) / 2); margin-bottom: 2.6svh; min-height: 0; }
   :global(.side) .fab .shot { width: min(100cqw, 100cqh * var(--r)); } :global(.side) .fab figure { display: block; }
   :global(.side) figure { margin: 0; }
   :global(.side) .fab blockquote { background: none; color: inherit; padding: 0; border-radius: 0; font-weight: 600; font-size: clamp(1.1rem, min(1.6vw, 3.1svh), 2rem); }
   :global(.side) .fab figcaption { margin-top: 1svh; font-weight: 500; color: #5c5c5c; }
 
-  :global(.side) .small ul { display: grid; margin-inline: 0; padding-inline: 0; overflow: visible; grid-template-columns: repeat(3, 1fr); gap: 1.6vw; margin-top: 4svh; font-size: 1.08em; }
+  :global(.side) .small ul { display: grid; margin-inline: 0; padding-inline: 0; overflow: visible; grid-template-columns: repeat(2, minmax(0, 30vw)); gap: 1.6vw; margin-top: 4svh; font-size: 1.08em; }
   :global(.side) .small li { border-radius: 2.6em; padding: 1.8em; min-height: 44svh; }
   :global(.side) .small li:nth-child(2) { translate: 0 4svh; }
   :global(.side) .small > .spot { position: absolute; left: 12vw; bottom: 0; margin: 0; }

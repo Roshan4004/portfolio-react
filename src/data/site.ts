@@ -123,7 +123,13 @@ export const projects = {
   neptravel: {
     title: 'NepTravelBlog AI',
     when: 'Jan 2025',
-    line: 'Travel blog about Nepal that writes a new post daily, read aloud by a 3D avatar in English or Nepali.',
+    line: 'Travel blog about Nepal with a 3D avatar that reads the posts aloud.',
+    points: [
+      'Lip sync with Oculus visemes',
+      'Google TTS in English and Nepali',
+      'Daily AI-written posts with Gemini',
+    ],
+    tech: 'Django, Celery, React Three Fiber',
     code: 'https://github.com/Roshan4004/NepalTravelBlog',
     live: 'https://neptravelblog.pythonanywhere.com',
   },
