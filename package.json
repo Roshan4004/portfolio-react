@@ -1,0 +1,21 @@
+{
+  "name": "roshangtm-site",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "phone": "astro dev --host",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/gabarito": "^6.0.0",
+    "@fontsource/bagel-fat-one": "^6.0.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.3",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5"
+  }
+}
