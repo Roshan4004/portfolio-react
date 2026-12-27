@@ -168,7 +168,7 @@ export const projects = {
 };
 
 export const education = [
-  { title: 'Bachelor in Computer Engineering', org: 'Western Regional Campus, IOE', period: '2023 – 2027 (expected)' },
+  { title: 'Bachelor in Computer Engineering', org: 'Western Regional Campus, IOE', period: '2022 – 2027 (expected)' },
   { title: 'High school, Computer Science', org: 'SOS Hermann Gmeiner School Gandaki', period: '2020 – 2022' },
 ];
 
