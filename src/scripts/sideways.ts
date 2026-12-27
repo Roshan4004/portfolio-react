@@ -14,6 +14,7 @@ const bar = $<HTMLElement>('.bar');
 const mail = $<HTMLElement>('.mail');
 const name = $<HTMLElement>('[data-name]');
 const nameSlot = $<HTMLElement>('[data-name-slot]');
+const [word1, word2] = all<HTMLElement>('[data-name] span');
 const links = all<HTMLAnchorElement>('a[href^="#"]');
 const wide = matchMedia('(min-width: 56rem) and (min-height: 32rem)');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -44,6 +45,7 @@ type Stop = { at: number; x: number; y: number; size: number; roll: number; lift
 let stops: Stop[] = [];
 let side = false, max = 0, frame = 0, turn = 1, vw = 0, vh = 0;
 let nameFrom = { x: 0, y: 0 }, nameTo = { x: 0, y: 0, k: 1 };
+let drop = { x: 0, y: 0 }; // where the last name sits when the name is on two lines
 
 // Screen height once a phone's address bar has slid away
 function tallest() {
@@ -91,7 +93,8 @@ function measure() {
     const o = p.el.getBoundingClientRect();
     p.spots.forEach((el) => {
       const r = el.getBoundingClientRect(), x = r.left - o.left, y = r.top - o.top, size = r.width;
-      if (!side) { stops.push({ at: p.rest + y - vh * 0.6, x, y: p.rest + y, size, roll: x + (p.rest + y) * 0.6 }); return; }
+      // Phones: in place once the page has landed, so it never sits on the text
+      if (!side) { stops.push({ at: y < vh * 1.6 ? p.rest : p.rest + y - vh * 0.6, x, y: p.rest + y, size, roll: x + (p.rest + y) * 0.6 }); return; }
       const edge = el.dataset.edge, shift = edge === 'end' ? p.extra : 0;
       const one = { x, y: y - shift, size, roll: base + x + (p.extra ? y : 0) };
       if (edge !== 'end') stops.push({ at: p.rest, ...one, lift: k > 0 && !p.right });
@@ -107,6 +110,8 @@ function measure() {
   const small = side ? 26 : 21;
   nameFrom = { x: n.left - o.left, y: n.top - o.top };
   nameTo = { x: side ? parseFloat(getComputedStyle(pages[0].el).paddingLeft) : 20, y: 32 - small / 2, k: small / parseFloat(getComputedStyle(name).fontSize) };
+  const [s1, s2] = [...nameSlot.children].map((e) => e.getBoundingClientRect());
+  drop = s2.top - s1.top > 4 ? { x: word1.offsetLeft - word2.offsetLeft, y: s2.top - s1.top } : { x: 0, y: 0 };
   draw(clamp(scrollY, 0, max));
 }
 
@@ -154,6 +159,7 @@ function draw(pos: number) {
   const n = side ? clamp(covered(0, pos) / 0.8) : clamp(pos / (vh * 0.45));
   const e = side ? n : 1 - (1 - n) ** 3;
   name.style.transform = `translate(${mix(nameFrom.x, nameTo.x, e)}px,${mix(nameFrom.y, nameTo.y, e)}px) scale(${mix(1, nameTo.k, e)})`;
+  word2.style.transform = drop.y ? `translate(${mix(drop.x, 0, ease((e - 0.5) / 0.28))}px,${mix(drop.y, 0, ease((e - 0.74) / 0.26))}px)` : ''; // right first, then up, so the names never cross
 
   let i = 0;
   while (i < stops.length - 2 && pos >= stops[i + 1].at) i++;

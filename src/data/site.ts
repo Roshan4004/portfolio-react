@@ -3,8 +3,9 @@
 export const profile = {
   name: 'Roshan Gautam',
   nameNe: 'रोशन गौतम',
+  role: 'Backend Systems Engineer',
   intro:
-    'Backend developer in Pokhara, Nepal. I build APIs, booking systems and AI features with Python and Django.',
+    'I specialize in Python, Django and backend architecture. Currently working with React Native, AI automation and PyTorch.',
   email: 'gautamroshan4004@gmail.com',
   github: 'https://github.com/Roshan4004',
   linkedin: 'https://www.linkedin.com/in/roshan-g-b98308246',

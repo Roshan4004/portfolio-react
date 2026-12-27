@@ -1,10 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import photo from '../assets/roshan.jpg';
+import photo from '../assets/roshan-suit.jpg';
 import { profile, roles, projects, quote, education, skills } from '../data/site';
 const { bookmyfutsal: bmf, xano, fabgen, studymitra, drive, neptravel } = projects;
 
+const [first, last] = profile.name.split(' ');
 const words = quote.text.replace(/\.$/, '').split(' ');
 // x, height, width, colour of each person in the FabGen crowd
 const crowd: [number, number, number, string][] = [
@@ -19,17 +20,17 @@ const pent = (cx: number, cy: number, r: number, turn: number) =>
   Array.from({ length: 5 }, (_, i) => { const a = ((turn + i * 72) * Math.PI) / 180; return `${(cx + r * Math.sin(a)).toFixed(1)},${(cy - r * Math.cos(a)).toFixed(1)}`; }).join(' ');
 const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (d * Math.PI) / 180; return { d, x: 36 + 33 * Math.sin(a), y: 36 - 33 * Math.cos(a), sx: 36 + 11 * Math.sin(a), sy: 36 - 11 * Math.cos(a) }; });
 ---
-<Base title="Roshan Gautam, backend developer in Pokhara" description={profile.intro}>
+<Base title={`${profile.name}, ${profile.role} in Pokhara, Nepal`} description={profile.intro}>
   <header class="bar">
-    <h1 data-name><a href="#top">{profile.name}</a></h1>
+    <h1 data-name><a href="#top"><span>{first}</span> <span>{last}</span></a></h1>
     <nav aria-label="Main">
-      <a href="#about">About</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a href={profile.cv}>CV</a>
+      <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a href={profile.cv}>CV</a>
     </nav>
     <button class="open" type="button" popovertarget="menu">Menu</button>
   </header>
   <nav id="menu" popover aria-label="Main menu">
     <button type="button" class="close" popovertarget="menu" popovertargetaction="hide">Close</button>
-    <a href="#about">About</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a href={profile.cv}>CV</a>
+    <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a href={profile.cv}>CV</a>
   </nav>
 
   <div class="stage" data-stage>
@@ -47,9 +48,10 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
 
         <section id="top" class="panel name" data-shrink=".5">
           <div class="in">
-            <div class="slot" data-name-slot aria-hidden="true">{profile.name}</div>
+            <div class="slot" data-name-slot aria-hidden="true"><span>{first}</span> <span>{last}</span></div>
+            <p class="role">{profile.role}</p>
             <p class="lead">{profile.intro}</p>
-            <p class="acts"><a class="btn" href={profile.cv}>Open my CV</a><a class="btn line" href="#work">See my work</a></p>
+            <p class="acts"><a class="btn" href={profile.cv}>Open my CV</a><a class="btn line" href="#projects">See my projects</a></p>
           </div>
           <i class="spot" data-spot></i>
         </section>
@@ -62,15 +64,16 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
           <div class="in">
             <div>
               <h2>Hi, I’m Roshan.</h2>
-              <p>I’m finishing Computer Engineering at WRC in Pokhara. I joined Dowell Research UK as a junior in 2022 and left as backend group lead.</p>
-              <p>Now I look after the website and servers of The Fabulous Generation, and I’m looking for my first local role in Nepal.</p>
+              <p>I do backend architecture for web and mobile apps, with AI integration and automation.</p>
+              <p>I’ve been working since 2022. Currently, I work as a Lead Developer for thefabgen.</p>
+              <p>I study Computer Engineering at Western Regional Campus in Pokhara.</p>
             </div>
-            <Image class="me" src={photo} alt="Roshan standing in front of green hills" widths={[400, 700, 1000]} sizes="(max-width: 56rem) 80vw, 36vw" />
+            <Image class="me" src={photo} alt="Roshan in a checked blazer and sunglasses" widths={[400, 700, 1000, 1458]} quality={88} sizes="(max-width: 56rem) 80vw, 37vw" />
           </div>
           <i class="spot" data-spot></i>
         </section>
 
-        <section id="work" data-hold class="panel futsal" data-shrink=".5">
+        <section id="projects" data-hold class="panel futsal" data-shrink=".5">
           <div class="in">
             <h2>{bmf.title}</h2>
             <p>{bmf.line}</p>
@@ -186,7 +189,7 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
   .bar.on-dark { background: #000; color: #fff; }
   :global(.side) .bar { background: none; color: #fff; mix-blend-mode: difference; }
   .bar a { pointer-events: auto; }
-  .bar h1 { position: absolute; left: 0; top: 0; font-size: var(--name); line-height: 1; white-space: nowrap; transform-origin: 0 0; will-change: transform; }
+  .bar h1 { position: absolute; left: 0; top: 0; font-size: var(--name); line-height: 1; white-space: nowrap; transform-origin: 0 0; will-change: transform; } .bar h1 span { display: inline-block; }
   .bar nav { position: absolute; right: 1.25rem; top: 0; height: 4rem; display: flex; align-items: center; gap: clamp(.9rem, 2vw, 2rem); font-weight: 600; }
   .bar nav a { padding-block: .75rem; border-bottom: 3px solid transparent; }
   .bar nav a[aria-current] { border-color: currentColor; }
@@ -211,14 +214,17 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
   .btn.line { background: transparent; color: inherit; border-color: currentColor; }
   .dark .btn:not(.line) { background: #fff; color: #000; border-color: #fff; }
 
-  .name { min-height: 100svh; padding-top: 24svh; }
+  .name { min-height: 100svh; padding-top: 19svh; }
+  .role { font-family: var(--title); font-weight: 800; letter-spacing: -.025em; font-size: clamp(1.7rem, 7.6vw, 3rem); line-height: 1.1; margin-top: 1rem; }
   .slot { font-family: var(--head); font-weight: var(--head-w); letter-spacing: var(--head-track); font-size: var(--name); line-height: 1; white-space: nowrap; visibility: hidden; width: max-content; }
-  .lead { font-size: 1.25rem; line-height: 1.4; max-width: 32ch; margin-block: 1.4rem 1.6rem; }
+  .lead { font-size: clamp(1.25rem, 3.1vw, 1.75rem); line-height: 1.4; max-width: 34ch; margin-block: 1rem 1.6rem; }
   .name > .spot { position: absolute; right: 1.5rem; bottom: 0; width: 5.5rem; height: 5.5rem; }
 
+
   .about { padding-bottom: 0; } .about .in { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
-  .hills { position: absolute; inset: auto 0 0; width: 100%; height: 45%; }
-  .me { flex: 1 1 0; min-height: 9rem; max-height: min(100vw, 27.5rem); width: min(80vw, 22rem, 46svh); object-fit: cover; object-position: 50% 82%; border-radius: 48% 52% 0 0 / 38% 40% 0 0; margin: 1.5rem 0 0 auto; }
+  .hills { position: absolute; inset: auto 0 0; width: 100%; height: 45%; min-height: 21vw; }
+  .me { flex: 1 1 0; min-height: 9rem; max-height: min(100vw, 27.5rem); width: min(80vw, 22rem, 46svh); object-fit: cover; object-position: 50% 28%; border-radius: 48% 52% 0 0 / 38% 40% 0 0; margin: 1.5rem 0 0 auto; }
+  .about .in p { font-size: clamp(1.15rem, 2.9vw, 1.6rem); line-height: 1.45; }
   .about > .spot { position: absolute; left: .75rem; bottom: 0; }
 
   .futsal { padding-bottom: 0; }
@@ -231,6 +237,7 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
   .a .say b:last-child { background: #000; color: #fff; }
   .here .say b { transition-delay: 700ms; }
   .here .say b:first-child { opacity: 0; } .here .say b:last-child { opacity: 1; transform: none; }
+
 
   .xano { padding-bottom: 0; }
   .zones { display: grid; gap: 2rem; margin-top: auto; padding-top: 2.5rem; }
@@ -283,13 +290,19 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
   :global(.side) h3 { font-size: 1.35em; }
   :global(.side) .spot:not(.stop) { width: 13svh; height: 13svh; }
 
-  :global(.side) .name { padding-top: 26svh; }
-  :global(.side) .lead { font-size: 1.35em; margin-block: 4svh 3.5svh; max-width: 44ch; text-wrap: balance; }
-  :global(.side) .name > .spot:not(.stop) { right: 9vw; width: 17svh; height: 17svh; }
+  /* The name on two lines fills the left, the words sit on the right */
+  :global(:root.side) { --name: min(17.5vw, 31svh); }
+  :global(.side) .name { padding-top: 21svh; }
+  :global(.side) .name > .spot:not(.stop) { right: var(--p); width: min(14svh, 7.5vw); height: min(14svh, 7.5vw); }
+  :global(.side) .name .in { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 4vw; }
+  :global(.side) .slot { grid-row: 1 / span 4; line-height: .92; } :global(.side) .slot span { display: block; }
+  :global(.side) .role { font-size: clamp(2rem, min(3.7vw, 7.4svh), 4.6rem); line-height: 1; margin-top: 2svh; }
+  :global(.side) .lead { font-size: clamp(1.3rem, min(1.75vw, 3.6svh), 2.1rem); margin-block: 2.2svh 3.8svh; max-width: 58ch; }
 
   :global(.side) .about .in { display: grid; grid-template-columns: 1fr 1fr; gap: 6vw; height: 100%; }
+  :global(.side) .about .in p { font-size: clamp(1.25rem, min(1.65vw, 3.2svh), 2rem); }
   :global(.side) .about .in > div { max-width: 34em; }
-  :global(.side) .me { width: auto; height: 78svh; margin: 0; align-self: end; justify-self: center; }
+  :global(.side) .me { width: auto; height: min(78svh, 46vw); max-height: none; aspect-ratio: 4/5; margin: 0; align-self: end; justify-self: center; }
   :global(.side) .about > .spot { left: 41vw; }
 
   :global(.side) .futsal .in, :global(.side) .xano .in { max-width: 30em; }
