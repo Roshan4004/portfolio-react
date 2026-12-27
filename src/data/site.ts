@@ -99,8 +99,13 @@ export const projects = {
   fabgen: {
     title: 'The Fabulous Generation',
     when: 'May 2025 – Present',
-    line: 'A storytelling site for people born between 1988 and 1997. The founder runs it herself, without touching code.',
-    tech: 'React, Strapi, Mailchimp, AWS',
+    line: 'Lead developer of a community platform for people born 1988 to 1997.',
+    points: [
+      'Strapi headless CMS and REST API',
+      'Story and video submissions, up to 100 MB',
+      'Migration from Strapi Cloud to AWS EC2 with Nginx and HTTPS',
+    ],
+    tech: 'React, Strapi, Mailchimp, AWS EC2',
     live: 'https://thefabgen.com',
   },
   studymitra: {
@@ -127,7 +132,6 @@ export const projects = {
 export const quote = {
   text: 'This platform perfectly captures the vibe of our generation. The scroll animations are beautiful and the backend makes managing our blog and user submissions effortless.',
   by: 'AnneMarie, founder of The Fabulous Generation',
-  rating: '5/5 from the client',
 };
 
 export const education = [

@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import photo from '../assets/roshan-suit.jpg';
 import xanoCover from '../assets/projects/xano-cover.webp';
+import fabCover from '../assets/projects/fabgen-cover.webp';
 import futsalLogo from '../assets/projects/bookmyfutsal-logo.webp';
 import { profile, roles, projects, quote, education, skills } from '../data/site';
 const { bookmyfutsal: bmf, xano, fabgen, studymitra, drive, neptravel } = projects;
@@ -113,21 +114,24 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
           </div>
         </section>
 
-        <section data-from="right" data-hold class="panel fab" data-shrink=".46">
+        <section data-from="right" data-hold class="panel proj fab" data-shrink=".46">
           <div class="in">
-            <div>
-              <h2>{fabgen.title}</h2>
+            <h2>{fabgen.title}</h2>
             <p class="when">{fabgen.when}</p>
-              <p>{fabgen.line}</p>
-              <p class="dim">{fabgen.tech}</p>
-              <p><a class="link" href={fabgen.live}>Visit thefabgen.com</a></p>
-            </div>
+            <p>{fabgen.line}</p>
+            <ul class="points">{fabgen.points.map((t) => <li>{t}</li>)}</ul>
+            <p class="dim">{fabgen.tech}</p>
+            <p><a class="link" href={fabgen.live}>Visit thefabgen.com</a></p>
+          </div>
+          <div class="art all">
+          <div class="court">
+            <div class="pic" style={`--r:${fabCover.width / fabCover.height}`}><Image class="shot" loading="eager" src={fabCover} alt="thefabgen home page: Hey Fabs! You're here on earth to do BIG things." widths={[500, 900, 1366]} quality={90} sizes="(max-width: 56rem) 80vw, 43vw" /></div>
             <figure>
-              <blockquote>{words.slice(0, -1).join(' ')} <span class="keep">{words.at(-1)}<i class="spot stop" data-spot></i></span></blockquote>
-              <figcaption>{quote.by}. {quote.rating}.</figcaption>
+              <blockquote>“{words.slice(0, -1).join(' ')} <span class="keep">{words.at(-1)}”<i class="spot stop" data-spot></i></span></blockquote>
+              <figcaption>{quote.by}</figcaption>
             </figure>
           </div>
-          <svg class="art crowd" viewBox="0 0 1440 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <svg class="crowd" viewBox="0 0 1440 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
             {crowd.map(([x, h, w, c]) => (
               <g>
                 <rect x={x} y={230 - h} width={w} height={h + 100} rx={w / 2} fill={c} />
@@ -135,6 +139,8 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
               </g>
             ))}
           </svg>
+          <i class="spot floor" data-spot></i>
+          </div>
         </section>
 
         <section data-from="right" class="panel dark small" data-shrink=".4">
@@ -153,7 +159,7 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
           <div class="in">
             <h2>Where I’ve worked</h2>
             <ol>
-              {roles.map((r) => (
+              {roles.map((r, i) => (
                 <li>
                   <span class="yr" aria-hidden="true">{mark[r.id]}</span>
                   <div>
@@ -161,6 +167,7 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
                   <h3>{r.title}</h3>
                   <p class="org">{r.url ? <a class="link" href={r.url}>{r.org}</a> : r.org}</p>
                   {r.points.map((t) => <p>{t}</p>)}
+                  {i === 0 && <figure class="said"><blockquote>“{words.join(' ')}”</blockquote><figcaption>{quote.by}</figcaption></figure>}
                   </div>
                 </li>
               ))}
@@ -274,8 +281,11 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
   .spot.stop { display: inline-block; width: .5em; height: .5em; margin-left: .14em; vertical-align: baseline; }
 
   .keep { white-space: nowrap; }
-  .fab { padding-bottom: 0; } .crowd { display: block; flex: 1 1 0; min-height: 3rem; max-height: 8rem; width: calc(100% + 2.5rem); margin: auto -1.25rem 0; }
-  :global(.side) .crowd { position: absolute; inset: auto 0 min(0px, 25svh - 16vw); width: 100%; height: auto; max-height: none; margin: 0; }
+  /* Phones: the cover only. The quote moves under the job on the experience page */
+  .all { flex: 1; display: flex; flex-direction: column; position: relative; } .fab .pic { min-height: 6.5rem; } .fab .shot { border-radius: 1rem; }
+  .crowd, .fab figure { display: none; } .floor { position: absolute; left: 0; bottom: 0; }
+  .said { margin-top: 1.2rem; }
+  :global(.side) .crowd { display: block; position: absolute; right: 0; bottom: 0; width: 50vw; height: 8vw; }
 
   /* Phones: swipe through the cards. The next card peeks in from the right. */
   .small ul { display: flex; gap: .9rem; margin-inline: -1.25rem; padding-inline: 1.25rem; scroll-padding-inline: 1.25rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
@@ -343,9 +353,12 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
   :global(.side) .zone span { text-align: center; margin-block: 1svh 1.5svh; }
   :global(.side) .zone > div { gap: .6vw; justify-content: center; } :global(.side) .zone svg { width: min(5vw, 9svh); }
 
-  :global(.side) .fab .in { display: grid; grid-template-columns: 5fr 7fr; gap: 6vw; }
+  :global(.side) .all { position: absolute; inset: 0; } :global(.side) .floor, :global(.side) .said { display: none; }
+  :global(.side) .fab .court { width: min(43vw, 96svh); bottom: calc(8vw + 3svh); } :global(.side) .fab .pic { flex: 0 1 calc(min(43vw, 96svh) / 2); margin-bottom: 2.6svh; min-height: 0; }
+  :global(.side) .fab .shot { width: min(100cqw, 100cqh * var(--r)); } :global(.side) .fab figure { display: block; }
   :global(.side) figure { margin: 0; }
-  :global(.side) blockquote { font-size: min(2.05vw, 3.9svh); padding: 1.6em 1.7em; border-radius: 2em; }
+  :global(.side) .fab blockquote { background: none; color: inherit; padding: 0; border-radius: 0; font-weight: 600; font-size: clamp(1.1rem, min(1.6vw, 3.1svh), 2rem); }
+  :global(.side) .fab figcaption { margin-top: 1svh; font-weight: 500; color: #5c5c5c; }
 
   :global(.side) .small ul { display: grid; margin-inline: 0; padding-inline: 0; overflow: visible; grid-template-columns: repeat(3, 1fr); gap: 1.6vw; margin-top: 4svh; font-size: 1.08em; }
   :global(.side) .small li { border-radius: 2.6em; padding: 1.8em; min-height: 44svh; }

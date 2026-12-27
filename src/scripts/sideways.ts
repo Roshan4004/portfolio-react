@@ -93,6 +93,7 @@ function measure() {
     const o = p.el.getBoundingClientRect();
     p.spots.forEach((el) => {
       const r = el.getBoundingClientRect(), x = r.left - o.left, y = r.top - o.top, size = r.width;
+      if (!size) return; // not used on this screen size
       // Phones: in place once the page has landed, so it never sits on the text
       if (!side) { stops.push({ at: y < vh * 1.6 ? p.rest : p.rest + y - vh * 0.6, x, y: p.rest + y, size, roll: x + (p.rest + y) * 0.6 }); return; }
       const edge = el.dataset.edge, shift = edge === 'end' ? p.extra : 0;
