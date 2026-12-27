@@ -10,6 +10,7 @@ import fabCover from '../assets/projects/fabgen-cover.webp';
 import nepCover from '../assets/projects/neptravelblog-cover.webp';
 import { subtitles } from '../data/avatar';
 import futsalLogo from '../assets/projects/bookmyfutsal-logo.webp';
+import { logos, drawn } from '../data/logos';
 import { profile, jobs, projects, education, skills } from '../data/site';
 const { bookmyfutsal: bmf, xano, fabgen, studymitra, trading, neptravel } = projects;
 
@@ -30,13 +31,13 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
   <header class="bar">
     <h1 data-name><a href="#top"><span>{first}</span> <span>{last}</span></a></h1>
     <nav aria-label="Main">
-      <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a href={profile.cv}>CV</a>
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a href={profile.cv}>CV</a>
     </nav>
     <button class="open" type="button" popovertarget="menu">Menu</button>
   </header>
   <nav id="menu" popover aria-label="Main menu">
     <button type="button" class="close" popovertarget="menu" popovertargetaction="hide">Close</button>
-    <a href="#about">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a href={profile.cv}>CV</a>
+    <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a href={profile.cv}>CV</a>
   </nav>
 
   <div class="stage" data-stage>
@@ -75,6 +76,21 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
               <p>I study Computer Engineering at Western Regional Campus in Pokhara.</p>
             </div>
             <Image class="me" src={photo} alt="Roshan in a checked blazer and sunglasses" widths={[400, 700, 1000, 1458]} quality={88} sizes="(max-width: 56rem) 80vw, 37vw" />
+          </div>
+          <i class="spot" data-spot></i>
+        </section>
+
+        <section id="skills" data-hold class="panel skills" data-shrink=".46">
+          <div class="in">
+            <h2>Skills</h2>
+            <ul class="groups">
+              {skills.map((s) => (
+                <li>
+                  <h3>{s.group}</h3>
+                  <ul class="kit">{s.items.map((i) => <li><svg viewBox="0 0 24 24" class:list={{ drawn: !logos[i] }} aria-hidden="true" set:html={logos[i] ?? drawn[i]} />{i}</li>)}</ul>
+                </li>
+              ))}
+            </ul>
           </div>
           <i class="spot" data-spot></i>
         </section>
@@ -221,14 +237,23 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
 
         <section id="contact" class="panel dark contact">
           <div class="in">
-            <div>
-              <h2>Need a backend developer?</h2>
+            <div class="reach">
+              <h2>Contact</h2>
               <p><a class="link" href={`mailto:${profile.email}`}>{profile.email}</a></p>
-              <p class="acts"><a class="btn" href={profile.linkedin} target="_blank" rel="noopener">LinkedIn</a><a class="btn line" href={profile.github} target="_blank" rel="noopener">GitHub</a><a class="btn line" href={profile.cv}>CV</a></p>
-              <dl>{skills.map((s) => (<div><dt>{s.group}</dt><dd>{s.items}</dd></div>))}</dl>
+              <p class="acts"><a class="btn" href={profile.linkedin} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={logos.LinkedIn} />LinkedIn</a><a class="btn line" href={profile.github} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" set:html={logos.GitHub} />GitHub</a><a class="btn line" href={profile.cv}>CV</a></p>
             </div>
-            <a class="mail" href={`mailto:${profile.email}`} data-spot>Email me</a>
+            <form id="write" action="https://api.web3forms.com/submit" method="post">
+              <input type="hidden" name="access_key" value={profile.formKey} />
+              <input type="hidden" name="subject" value="New message from roshangtm.com.np" />
+              <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+              <div class="field"><label for="f-name">Name</label><b id="e-name"></b><input id="f-name" name="name" autocomplete="name" required aria-describedby="e-name" /></div>
+              <div class="field"><label for="f-email">Email</label><b id="e-email"></b><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email" /></div>
+              <div class="field long"><label for="f-message">Message</label><b id="e-message"></b><textarea id="f-message" name="message" rows="4" required aria-describedby="e-message"></textarea></div>
+              <button class="mail" type="submit" data-spot>Send</button>
+              <p class="status" role="status"></p>
+            </form>
           </div>
+          <small class="dim">© <span data-year>{new Date().getFullYear()}</span> {profile.name}</small>
         </section>
       </main>
     </div>
@@ -352,10 +377,27 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
   .exp > .spot { position: absolute; right: 1rem; width: 3rem; height: 3rem; } .exp .first { top: 7rem; } .exp .last { bottom: 1rem; }
 
   .contact { min-height: 100lvh; }
-  .contact .in { display: grid; gap: 2.5rem; }
-  .contact .acts { margin-block: 1.4rem 2rem; }
-  dl { display: grid; gap: .9rem; } dt { font-weight: 700; } dd { color: #c9c9c9; }
-  .mail { justify-self: center; display: grid; place-items: center; width: 14rem; height: 14rem; border-radius: 50%; background: var(--marigold); color: #000; font-family: var(--head); font-weight: var(--head-w); font-size: 2rem; transition: transform 160ms var(--ease-out); }
+  .contact .in { display: grid; gap: 1.6rem; }
+  .contact .acts { margin-top: 1.2rem; }
+  .contact small { position: absolute; left: 1.25rem; bottom: 1.1rem; z-index: 2; font-size: .9rem; line-height: 1.3; }
+  .contact .acts { gap: .5rem; } .contact .btn { gap: .45em; padding-inline: .85rem; } .contact .btn svg { width: 1.2em; height: 1.2em; fill: currentColor; }
+  #write { --wrong: #ff6464; display: grid; gap: 1rem; }
+  .field { display: grid; grid-template-columns: auto 1fr; gap: .35rem .8rem; align-items: baseline; } .field label { font-weight: 650; }
+  .field b { font-weight: 600; font-size: .95em; color: var(--wrong); text-align: right; } /* what to fix, beside the label so nothing moves */
+  .field :is(input, textarea) { grid-column: 1 / -1; width: 100%; min-height: 3rem; padding: .65rem 1rem; border: 2px solid #8a8a8a; border-radius: 1rem; background: #1a1a1a; color: #fff; font: inherit; font-size: max(1rem, 1em); }
+  .field :is(input, textarea) { scroll-margin-block: 7rem 1rem; }
+  .field textarea { display: block; resize: none; min-height: 7rem; line-height: 1.4; }
+  .field :is(input, textarea):focus { outline: 3px solid var(--marigold); outline-offset: 0; border-color: #000; border-radius: 1rem; }
+  .field :is(input, textarea)[aria-invalid='true'] { border-color: var(--wrong); outline-color: var(--wrong); }
+  .trap { display: none; }
+  .in .status { margin: 0; min-height: 1.5em; font-weight: 600; } .status.bad { color: var(--wrong); }
+
+  .kit { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem .8rem; } .kit li { display: flex; align-items: center; gap: .55em; font-weight: 600; line-height: 1.15; }
+  .kit svg { flex: none; width: 1.35em; height: 1.35em; fill: currentColor; } .kit svg.drawn { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .groups { display: grid; gap: 1.1rem; } .groups > li { display: grid; gap: .7rem; } .groups > li + li { border-top: 2px solid #000; padding-top: 1.1rem; } .groups h3 { font-size: 1.25rem; }
+  .skills > .spot { position: absolute; right: 1rem; top: 5rem; width: 3rem; height: 3rem; }
+  /* Same width, height and corners as the boxes above it. The ball opens out into this button */
+  .mail { display: block; width: 100%; min-height: 3rem; padding: .65rem 1rem; border: 2px solid var(--marigold); border-radius: 1rem; background: var(--marigold); color: #000; font: inherit; font-weight: 750; font-size: max(1rem, 1em); cursor: pointer; transition: transform 160ms var(--ease-out); }
 
 
   .open { display: none; }
@@ -435,13 +477,25 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
   :global(.side) .exp > .spot { --s: min(11svh, 5.5vw); left: calc(var(--p) + var(--yr) + var(--rail) / 2 - var(--s) / 2); right: auto; width: var(--s); height: var(--s); }
   :global(.side) .exp .first { top: 34svh; } :global(.side) .exp .last { bottom: 14svh; }
 
-  :global(.side) .contact .in { grid-template-columns: 1fr auto; align-items: center; gap: 6vw; height: calc(100% - 5rem); }
-  :global(.side) .mail { width: min(30vw, 58svh); height: min(30vw, 58svh); font-size: min(4vw, 7.6svh); margin-right: 4vw; }
-  :global(.side) dl { grid-template-columns: repeat(3, 1fr); gap: 2.2vw; max-width: 50em; }
+  :global(.side) .contact .in { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); align-content: center; align-items: start; gap: 7vw; height: calc(100% - 5svh); }
+  :global(.side) .contact .acts { margin-top: 2svh; } :global(.side) .contact h2 { margin-bottom: 1.6svh; }
+  :global(.side) #write { gap: 1.8svh; } :global(.side) .field textarea { min-height: 0; height: 19svh; }
+  :global(.side) .contact small { left: var(--p); bottom: 3svh; font-size: max(.9rem, .85em); }
+  :global(.side) .contact .btn { gap: .55em; padding-inline: 1.4rem; } :global(.side) .contact .acts { gap: .7rem; flex-direction: column; align-items: flex-start; }
+  @media (max-height: 47rem) { /* low screens: name and email side by side */
+    :global(.side) #write { grid-template-columns: 1fr 1fr; column-gap: 1.2rem; } :global(.side) :is(.long, .mail, .status) { grid-column: 1 / -1; }
+  }
+
+  :global(.side) .skills .in { font-size: max(1rem, min(1.6vw, 2.75svh)); }
+  @media (max-width: 64rem) { :global(.side) .skills .kit { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  :global(.side) .groups { gap: 3svh; } :global(.side) .groups > li { grid-template-columns: 19vw minmax(0, 1fr); column-gap: 3vw; } :global(.side) .groups > li + li { padding-top: 3svh; border-color: #dcdcdc; }
+  :global(.side) .groups h3 { font-size: 1.3em; line-height: 1.1; } :global(.side) .kit { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.9svh 1vw; }
+  :global(.side) .skills > .spot { right: var(--p); top: auto; bottom: 0; width: min(11svh, 7vw); height: min(11svh, 7vw); }
 
   @media (prefers-reduced-motion: reduce) { .say b { transform: none !important; } }
 </style>
 
 <script>
   import '../scripts/sideways';
+  import '../scripts/write';
 </script>

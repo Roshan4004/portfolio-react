@@ -10,6 +10,7 @@ export const profile = {
   github: 'https://github.com/Roshan4004',
   linkedin: 'https://www.linkedin.com/in/roshan-g-b98308246',
   cv: '/RoshanGautam-BackendEngineer.pdf',
+  formKey: '472f6619-0c01-42dc-8a2f-1d571ddf6659', // Web3Forms key, made to be public: it can only send messages to my inbox
 };
 
 export type Job = {
@@ -173,7 +174,8 @@ export const education = [
 ];
 
 export const skills = [
-  { group: 'Main', items: 'Python, Django, Django REST Framework, PostgreSQL, Git, Docker' },
-  { group: 'AI', items: 'RAG, LangChain, OpenAI, OCR, Celery, Redis' },
-  { group: 'Also', items: 'React, Tailwind CSS, Strapi, Xano, AWS EC2, Nginx, Firebase' },
+  { group: 'Languages', items: ['Python', 'JavaScript', 'C', 'C++', 'XanoScript'] },
+  { group: 'Web and mobile', items: ['Django', 'Django REST', 'React', 'React Native', 'Strapi', 'Xano', 'R3F', 'Tailwind CSS', 'HTML', 'CSS'] },
+  { group: 'Databases and DevOps', items: ['PostgreSQL', 'SQLite', 'Firebase', 'Docker', 'AWS EC2', 'Nginx', 'Git', 'GitHub', 'Postman'] },
+  { group: 'AI and automation', items: ['PyTorch', 'LLM SDKs', 'LangChain', 'RAG', 'OCR', 'Celery', 'Redis'] },
 ];

@@ -20,8 +20,9 @@ const links = all<HTMLAnchorElement>('a[href^="#"]');
 const wide = matchMedia('(min-width: 56rem) and (min-height: 32rem)');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
-const BALL = 360; // drawn large and scaled down, so it stays sharp as the Email button
+const BALL = 360; // drawn large and scaled down, so it stays sharp
 const HOLD = 0.4; // screen heights of scrolling a checkpoint page stays still, about one scroll
+const LAST = 0.14; // part of the last page change in which the ball opens out into the Send button
 const clamp = (n: number, a = 0, b = 1) => Math.min(b, Math.max(a, n));
 const ease = (n: number) => { const t = clamp(n); return t * t * (3 - 2 * t); };
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -44,6 +45,7 @@ const card = import.meta.env.PUBLIC_EDGE === 'card';
 
 type Stop = { at: number; x: number; y: number; size: number; roll: number; lift?: boolean };
 let stops: Stop[] = [];
+let ready = { from: 0, to: 1 }; // where the ball turns into the Send button
 let side = false, max = 0, frame = 0, turn = 1, vw = 0, vh = 0;
 let nameFrom = { x: 0, y: 0 }, nameTo = { x: 0, y: 0, k: 1 };
 let drop = { x: 0, y: 0 }; // where the last name sits when the name is on two lines
@@ -93,7 +95,7 @@ function measure() {
     if (k && p.right) base += vw;
     const o = p.el.getBoundingClientRect();
     p.spots.forEach((el) => {
-      const r = el.getBoundingClientRect(), x = r.left - o.left, y = r.top - o.top, size = r.width;
+      const r = el.getBoundingClientRect(), size = Math.min(r.width, r.height), x = r.left - o.left + (r.width - size) / 2, y = r.top - o.top; // in the Send button the ball lies in the middle
       if (!size) return; // not used on this screen size
       // Phones: in place once the page has landed, so it never sits on the text
       if (!side) { stops.push({ at: y < vh * 1.6 ? p.rest : p.rest + y - vh * 0.6, x, y: p.rest + y, size, roll: x + (p.rest + y) * 0.6 }); return; }
@@ -105,6 +107,12 @@ function measure() {
     if (p.extra) base += p.extra;
   });
   stops[0].at = 0;
+  // Last stretch: the ball lies where the Send button is and opens out into it
+  const end = stops[stops.length - 1];
+  const land = pages[pages.length - 1].rest;
+  const open = side ? max - 2 : Math.max(land - vh * 0.1, Math.min(max - 2, end.y - vh + end.size + 100)); // phones: soon after the button has come up from the bottom
+  ready = { from: open - (side ? turn * LAST : 90), to: open };
+  if (!side) { end.at = Math.min(land, ready.from); stops.push({ ...end }); } // phones: it is there before the form is read, so it never rolls over it
   stops[stops.length - 1].at = max;
   stops.forEach((st, i) => { st.at = Math.max(clamp(st.at, 0, max), i ? stops[i - 1].at + 0.5 : 0); });
 
@@ -199,24 +207,29 @@ function draw(pos: number) {
   while (i < stops.length - 2 && pos >= stops[i + 1].at) i++;
   const a = stops[i], b = stops[i + 1];
   const raw = clamp((pos - a.at) / (b.at - a.at));
-  const t = raw * raw * (3 - 2 * raw);
+  const last = side && b.at >= max - 1; // the ball is early, then comes up together with the Contact page
+  const come = covered(pages.length - 2, pos);
+  const t = ease(last ? come / (1 - LAST) : raw);
   const size = mix(a.size, b.size, t);
   let x = mix(a.x, b.x, t);
   // On phones the ball takes the right edge, so it does not roll over the headings
-  if (!side) x = mix(x, vw - size - 6, ease(raw / 0.3) * ease((1 - raw) / 0.3));
+  if (!side && a.x !== b.x) x = mix(x, vw - size - 6, ease(raw / 0.3) * ease((1 - raw) / 0.3));
   // Roll flat when both spots are on the floor, hop when they are at different heights
   const level = Math.abs(a.y + a.size - b.y - b.size) < 4;
   const lifted = side && b.lift ? 0.3 : level ? 0 : 0.16; // a page coming from below kicks the ball up
   const hop = side ? vh * lifted * 4 * t * (1 - t) : 0;
-  const y = mix(a.y + a.size, b.y + b.size, t) - size - hop;
+  const y = mix(a.y + a.size, b.y + b.size + (last ? (1 - come) * vh : 0), t) - size - hop;
   const spin = calm.matches ? 0 : (mix(a.roll, b.roll, t) / 62) * (180 / Math.PI);
   ball.style.transform = `translate3d(${x}px,${y}px,0) scale(${size / BALL}) translate(180px,180px) rotate(${spin}deg) translate(-180px,-180px)`;
 
-  // At the end the ball becomes the Email button
-  const near = clamp((pos - (max - (side ? turn : vh * 0.6))) / (side ? turn : vh * 0.6));
-  marks.style.opacity = String(Math.min(clamp(1 - (near - 0.55) / 0.3), clamp((size - 14) / 16)));
-  mail.style.opacity = String(clamp((near - 0.9) / 0.08));
-  ball.style.visibility = near > 0.985 ? 'hidden' : 'visible';
+  // At the end the ball opens out into the Send button. Scrolling back closes it again
+  const near = clamp((pos - ready.from) / (ready.to - ready.from));
+  marks.style.opacity = String(Math.min(clamp(1 - near / 0.3), clamp((size - 14) / 16)));
+  ball.style.visibility = near >= 0.3 ? 'hidden' : 'visible';
+  mail.style.opacity = near > 0 ? '1' : '0';
+  const w = mail.offsetWidth, h = mail.offsetHeight, grown = ease((near - 0.3) / 0.7);
+  mail.style.clipPath = near >= 1 ? '' : `inset(0 ${((1 - grown) * (w - h)) / 2}px round ${mix(h / 2, 16, grown)}px)`;
+  mail.style.color = near >= 1 ? '' : `rgb(0 0 0 / ${clamp((near - 0.6) / 0.4)})`;
 
   if (pos >= max - 2) now = pages.length - 1;
   pages.forEach((p, k) => p.el.classList.toggle('here', k === now));
@@ -253,7 +266,7 @@ addEventListener('wheel', (e) => {
   scrollBy(0, e.deltaX);
 }, { passive: false });
 addEventListener('keydown', (e) => {
-  if (!side || e.altKey || e.ctrlKey || e.metaKey || (e.target as Element).closest('input')) return;
+  if (!side || e.altKey || e.ctrlKey || e.metaKey || (e.target as Element).closest('input, textarea')) return;
   const dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
   if (!dir) return;
   e.preventDefault();
