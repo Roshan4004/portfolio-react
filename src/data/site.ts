@@ -75,6 +75,7 @@ export const roles: Role[] = [
 export const projects = {
   bookmyfutsal: {
     title: 'BookMyFutsal',
+    slug: 'bookmyfutsal',
     when: 'May 2026',
     line: 'Futsal court booking for players and court owners.',
     points: [
@@ -87,6 +88,7 @@ export const projects = {
   },
   xano: {
     title: 'Manufacturing SaaS backend',
+    slug: 'xano-backend',
     when: 'Oct 2025 – May 2026',
     line: 'Backend architect and developer for a multi-tenant manufacturing SaaS.',
     points: [
@@ -98,6 +100,7 @@ export const projects = {
   },
   fabgen: {
     title: 'thefabgen',
+    slug: 'thefabgen',
     when: 'May 2025 – Present',
     line: 'Blog website where readers can also send in their own stories and videos.',
     points: [
@@ -110,6 +113,7 @@ export const projects = {
   },
   studymitra: {
     title: 'StudyMitra AI',
+    slug: 'studymitra',
     when: 'Ongoing',
     line: 'Exam prep app for engineering students in Nepal.',
     points: ['Questions mapped to the syllabus', 'RAG with LangChain and Milvus'],
@@ -118,6 +122,7 @@ export const projects = {
   },
   trading: {
     title: 'AI Trading Automation',
+    slug: 'ai-trading',
     when: 'Feb 2025 – Jan 2026',
     line: 'Automated trading pipelines using live market data.',
     points: ['MT5, Finnhub and SEC data', 'Price prediction with LSTM and iTransformer'],
@@ -125,6 +130,7 @@ export const projects = {
   },
   neptravel: {
     title: 'NepTravelBlog AI',
+    slug: 'neptravelblog',
     when: 'Jan 2025',
     line: 'Travel blog about Nepal with a 3D avatar that reads the posts aloud.',
     points: [

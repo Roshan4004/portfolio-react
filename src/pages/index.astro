@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import StudyMitraMap from '../components/StudyMitraMap.astro';
+import ProjectTitle from '../components/ProjectTitle.astro';
 import TradingChart from '../components/TradingChart.astro';
 import photo from '../assets/roshan-suit.jpg';
 import xanoCover from '../assets/projects/xano-cover.webp';
@@ -81,15 +82,15 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
 
         <section id="projects" data-hold class="panel proj futsal" data-shrink=".5">
           <div class="in">
-            <h2>{bmf.title}</h2>
+            <h2><ProjectTitle {...bmf} /></h2>
             <p class="when">{bmf.when}</p>
             <p>{bmf.line}</p>
             <ul class="points">{bmf.points.map((t) => <li>{t}</li>)}</ul>
             <p class="dim">{bmf.tech}</p>
-            <p><a class="link" href={bmf.code}>Read the code</a></p>
+            <p><a class="link" href={bmf.code} target="_blank" rel="noopener">Read the code</a></p>
           </div>
           <div class="art court">
-            <div class="pic" style={`--r:${futsalLogo.width / futsalLogo.height}`}><Image class="shot" loading="eager" src={futsalLogo} alt="BookMyFutsal logo" widths={[400, 800]} quality={90} sizes="(max-width: 56rem) 70vw, 34vw" /></div>
+            <div class="pic" style={`--r:${futsalLogo.width / futsalLogo.height}`}><a class="cover" tabindex="-1" aria-hidden="true" href={`/projects/${bmf.slug}`}><Image class="shot" loading="eager" src={futsalLogo} alt="BookMyFutsal logo" widths={[400, 800]} quality={90} sizes="(max-width: 56rem) 70vw, 34vw" /></a></div>
             <div class="duel" aria-hidden="true">
             <div class="who a"><span class="say"><b>7 PM please</b><b>Booked</b></span>
               <svg viewBox="0 0 200 230"><path d="M0 230V100a100 100 0 0 1 200 0v130z" fill="#000" /><g fill="#fff"><circle cx="112" cy="88" r="21" /><circle cx="164" cy="88" r="21" /></g><g fill="#000"><circle cx="121" cy="95" r="10" /><circle cx="173" cy="95" r="10" /></g></svg></div>
@@ -102,14 +103,14 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
 
         <section data-from="right" data-hold class="panel dark proj xano" data-shrink=".5">
           <div class="in">
-            <h2>{xano.title}</h2>
+            <h2><ProjectTitle {...xano} /></h2>
             <p class="when">{xano.when}</p>
             <p>{xano.line}</p>
             <ul class="points">{xano.points.map((t) => <li>{t}</li>)}</ul>
             <p class="dim">{xano.tech}</p>
           </div>
           <div class="art court">
-            <div class="pic" style={`--r:${xanoCover.width / xanoCover.height}`}><Image class="shot" loading="eager" src={xanoCover} alt="Xano backend architecture: audit, document, safety and action log modules on one login and permission layer" widths={[400, 924]} quality={90} sizes="(max-width: 56rem) 70vw, 36vw" /></div>
+            <div class="pic" style={`--r:${xanoCover.width / xanoCover.height}`}><a class="cover" tabindex="-1" aria-hidden="true" href={`/projects/${xano.slug}`}><Image class="shot" loading="eager" src={xanoCover} alt="Xano backend architecture: audit, document, safety and action log modules on one login and permission layer" widths={[400, 924]} quality={90} sizes="(max-width: 56rem) 70vw, 36vw" /></a></div>
             <div class="zones" aria-hidden="true">
             <div class="zone on"><i class="spot" data-spot></i><span>Zone A manager</span><div>{[1, 2, 3].map(() => <svg viewBox="0 0 100 110"><rect width="100" height="130" rx="32" fill="#fff" /><circle cx="33" cy="46" r="8" /><circle cx="67" cy="46" r="8" /><path d="M36 66q14 13 28 0" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round" /></svg>)}</div></div>
             <div class="zone"><span>Zone B, locked</span><div>{[1, 2, 3].map(() => <svg viewBox="0 0 100 110"><rect width="100" height="130" rx="32" fill="#3a3a3a" /><path d="M23 48h20M57 48h20" stroke="#8a8a8a" stroke-width="6" stroke-linecap="round" /></svg>)}</div></div>
@@ -119,15 +120,15 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
 
         <section data-from="right" data-hold class="panel proj grey nep" data-shrink=".5">
           <div class="in">
-            <h2>{neptravel.title}</h2>
+            <h2><ProjectTitle {...neptravel} /></h2>
             <p class="when">{neptravel.when}</p>
             <p>{neptravel.line}</p>
             <ul class="points">{neptravel.points.map((t) => <li>{t}</li>)}</ul>
             <p class="dim">{neptravel.tech}</p>
-            <p class="links"><a class="link" href={neptravel.live}>Open the blog</a><a class="link" href={neptravel.code}>Read the code</a></p>
+            <p class="links"><a class="link" href={neptravel.live} target="_blank" rel="noopener">Open the blog</a><a class="link" href={neptravel.code} target="_blank" rel="noopener">Read the code</a></p>
           </div>
           <div class="art court">
-            <Image class="blog" loading="eager" src={nepCover} alt="NepTravelBlog home page with daily AI travel posts" widths={[600, 1000, 1854]} quality={85} sizes="43vw" />
+            <a class="cover" tabindex="-1" aria-hidden="true" href={`/projects/${neptravel.slug}`}><Image class="blog" loading="eager" src={nepCover} alt="NepTravelBlog home page with daily AI travel posts" widths={[600, 1000, 1854]} quality={85} sizes="43vw" /></a>
             <div class="pic talk" style="--r:1">
               <div class="shot">
                 <video data-talk src="/media/avatar-lipsync.mp4" poster="/media/avatar-lipsync.webp" width="640" height="640" muted loop playsinline preload="none" aria-label="3D avatar reading a post about Lumbini, in English and then in Nepali"></video>
@@ -142,16 +143,16 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
 
         <section data-from="right" data-hold class="panel proj fab" data-shrink=".46">
           <div class="in">
-            <h2>{fabgen.title}</h2>
+            <h2><ProjectTitle {...fabgen} /></h2>
             <p class="when">{fabgen.when}</p>
             <p>{fabgen.line}</p>
             <ul class="points">{fabgen.points.map((t) => <li>{t}</li>)}</ul>
             <p class="dim">{fabgen.tech}</p>
-            <p><a class="link" href={fabgen.live}>Visit thefabgen.com</a></p>
+            <p><a class="link" href={fabgen.live} target="_blank" rel="noopener">Visit thefabgen.com</a></p>
           </div>
           <div class="art all">
           <div class="court">
-            <div class="pic" style={`--r:${fabCover.width / fabCover.height}`}><Image class="shot" loading="eager" src={fabCover} alt="thefabgen home page: Hey Fabs! You're here on earth to do BIG things." widths={[500, 900, 1366]} quality={90} sizes="(max-width: 56rem) 80vw, 43vw" /></div>
+            <div class="pic" style={`--r:${fabCover.width / fabCover.height}`}><a class="cover" tabindex="-1" aria-hidden="true" href={`/projects/${fabgen.slug}`}><Image class="shot" loading="eager" src={fabCover} alt="thefabgen home page: Hey Fabs! You're here on earth to do BIG things." widths={[500, 900, 1366]} quality={90} sizes="(max-width: 56rem) 80vw, 43vw" /></a></div>
           </div>
           <svg class="crowd" viewBox="0 0 1440 230" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
             {crowd.map(([x, h, w, c]) => (
@@ -171,12 +172,12 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
             <ul class="cards">
               {[studymitra, trading].map((p) => (
                 <li>
-                  <div class="board">{p === studymitra ? <StudyMitraMap /> : <TradingChart />}</div>
+                  <a class="board" tabindex="-1" aria-hidden="true" href={`/projects/${p.slug}`}>{p === studymitra ? <StudyMitraMap /> : <TradingChart />}</a>
                   <div class="words">
-                    <div class="row"><h3>{p.title}</h3><p class="date">{p.when}</p></div>
+                    <div class="row"><h3><ProjectTitle {...p} /></h3><p class="date">{p.when}</p></div>
                     <p>{p.line}</p>
                     <ul class="points">{p.points.map((t) => <li>{t}</li>)}</ul>
-                    <div class="row"><p class="dim">{p.tech}</p>{'code' in p && <a class="link" href={p.code}>Read the code<span class="sr-only"> of {p.title}</span></a>}</div>
+                    <div class="row"><p class="dim">{p.tech}</p>{'code' in p && <a class="link" href={p.code} target="_blank" rel="noopener">Read the code<span class="sr-only"> of {p.title}</span></a>}</div>
                   </div>
                   {p === trading && <i class="spot perch" data-spot></i>}
                 </li>
@@ -196,7 +197,7 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
                   <div>
                   <p class="dim">{r.period}</p>
                   <h3>{r.title}</h3>
-                  <p class="org">{r.url ? <a class="link" href={r.url}>{r.org}</a> : r.org}</p>
+                  <p class="org">{r.url ? <a class="link" href={r.url} target="_blank" rel="noopener">{r.org}</a> : r.org}</p>
                   {r.points.map((t) => <p>{t}</p>)}
                   </div>
                 </li>
@@ -219,7 +220,7 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
             <div>
               <h2>Need a backend developer?</h2>
               <p><a class="link" href={`mailto:${profile.email}`}>{profile.email}</a></p>
-              <p class="acts"><a class="btn" href={profile.linkedin}>LinkedIn</a><a class="btn line" href={profile.github}>GitHub</a><a class="btn line" href={profile.cv}>CV</a></p>
+              <p class="acts"><a class="btn" href={profile.linkedin} target="_blank" rel="noopener">LinkedIn</a><a class="btn line" href={profile.github} target="_blank" rel="noopener">GitHub</a><a class="btn line" href={profile.cv}>CV</a></p>
               <dl>{skills.map((s) => (<div><dt>{s.group}</dt><dd>{s.items}</dd></div>))}</dl>
             </div>
             <a class="mail" href={`mailto:${profile.email}`} data-spot>Email me</a>
@@ -284,6 +285,8 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
   .proj { padding-bottom: 0; }
   .court { flex: 1; display: flex; flex-direction: column; margin-top: 1.2rem; }
   /* The cover takes the space that is left, so a project always fits one screen */
+  .xano :global(.tip) { bottom: auto; top: calc(100% + .5rem); } /* two-line title: above would cover it */
+  .cover { display: contents; } .dark h2 { --on: #000; } .board { display: block; }
   .pic { flex: 1 1 0; min-height: 8.5rem; container-type: size; display: flex; justify-content: flex-end; align-items: flex-end; padding-bottom: 1.2rem; }
   .shot { display: block; width: min(100cqw - 4.4rem, 100cqh * var(--r), 30rem); height: auto; }
   .xano .shot { border-radius: 1rem; box-shadow: 0 0 0 2px #333; }
@@ -400,7 +403,8 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
   :global(.side) .blog { display: block; width: 100%; height: auto; border-radius: 1rem; }
   :global(.side) .talk { position: absolute; right: 0; bottom: 6svh; width: min(24vw, 46svh); height: min(24vw, 46svh); margin: 0; flex: none; }
   :global(.side) .talk .shot { width: 100%; } :global(.side) .talk video { box-shadow: 0 0 0 .5rem #e4e4e4; }
-  :global(.side) .nep .art { z-index: 2; } :global(.side) .nep h2 { white-space: nowrap; max-width: none; }
+  :global(.side) .proj .art { z-index: 2; pointer-events: none; } :global(.side) .proj .art :is(a, button, video) { pointer-events: auto; } /* the text block lies over the covers */
+  :global(.side) .nep h2 { white-space: nowrap; max-width: none; font-size: min(5.2vw, 11svh); }
   :global(.side) .tag { font-size: clamp(.75rem, .85vw, 1rem); } :global(.side) .sub { inset: auto .8rem .9rem; font-size: clamp(.85rem, 1.15vw, 1.4rem); }
   :global(.side) .nepball { display: block; left: 3vw; }
   :global(.side) .fab .court { width: min(43vw, 96svh); top: 14svh; bottom: calc(8vw + 4svh); } :global(.side) .fab .pic { margin: 0; align-items: center; }
