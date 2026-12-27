@@ -15,16 +15,14 @@ export const profile = {
 export type Job = {
   org: string;
   url?: string;
-  project?: string; // slug of the related project page
   year?: string; // big label on the timeline, only where a new year starts
-  roles: { title: string; period: string; points: string[] }[];
+  roles: { title: string; project?: string; period: string; points: string[] }[]; // project = slug of the related project page
 };
 
 export const jobs: Job[] = [
   {
     org: 'thefabgen',
     url: 'https://thefabgen.com',
-    project: 'thefabgen',
     year: 'Now',
     roles: [
       {
@@ -39,6 +37,7 @@ export const jobs: Job[] = [
       },
       {
         title: 'Full-Stack Developer',
+        project: 'thefabgen',
         period: 'May 2025 – Sep 2025',
         points: ['React frontend and Strapi backend', 'Submission form with video upload', 'Mailchimp draft for every new blog'],
       },
@@ -46,11 +45,11 @@ export const jobs: Job[] = [
   },
   {
     org: 'Manufacturing SaaS, contract',
-    project: 'xano-backend',
     year: '2025',
     roles: [
       {
         title: 'Backend Architect',
+        project: 'xano-backend',
         period: 'Oct 2025 – May 2026',
         points: ['Hierarchical RBAC: plant, location, zone, equipment', 'Central approval engine', 'Session management and token rotation'],
       },
@@ -58,10 +57,10 @@ export const jobs: Job[] = [
   },
   {
     org: 'Trading automation, contract',
-    project: 'ai-trading',
     roles: [
       {
         title: 'AI/ML Developer',
+        project: 'ai-trading',
         period: 'Feb 2025 – Jan 2026',
         points: ['MT5, Finnhub and SEC data pipelines', 'Price prediction with LSTM and iTransformer'],
       },

@@ -197,7 +197,7 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
                     {j.roles.map((r, k) => (
                       <div class="job">
                         <div>
-                          <h3>{j.project && k === 0 ? <ProjectTitle title={r.title} slug={j.project} /> : r.title}</h3>
+                          <h3>{r.project ? <ProjectTitle title={r.title} slug={r.project} /> : r.title}</h3>
                           {k === 0 && <p class="org">{j.url ? <a class="link" href={j.url} target="_blank" rel="noopener">{j.org}</a> : j.org}</p>}
                           <p class="dim">{r.period}</p>
                         </div>
