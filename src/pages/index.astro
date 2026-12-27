@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import StudyMitraMap from '../components/StudyMitraMap.astro';
+import TradingChart from '../components/TradingChart.astro';
 import photo from '../assets/roshan-suit.jpg';
 import xanoCover from '../assets/projects/xano-cover.webp';
 import fabCover from '../assets/projects/fabgen-cover.webp';
@@ -8,7 +10,7 @@ import nepCover from '../assets/projects/neptravelblog-cover.webp';
 import { subtitles } from '../data/avatar';
 import futsalLogo from '../assets/projects/bookmyfutsal-logo.webp';
 import { profile, roles, projects, education, skills } from '../data/site';
-const { bookmyfutsal: bmf, xano, fabgen, studymitra, drive, neptravel } = projects;
+const { bookmyfutsal: bmf, xano, fabgen, studymitra, trading, neptravel } = projects;
 
 const [first, last] = profile.name.split(' ');
 // x, height, width, colour of each person in the FabGen crowd
@@ -163,12 +165,21 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
           </div>
         </section>
 
-        <section data-from="right" class="panel dark small" data-shrink=".4">
+        <section data-from="right" data-hold class="panel dark small" data-shrink=".4">
           <div class="in">
-            <h2>Smaller things I made</h2>
-            <ul>
-              {[studymitra, drive].map((p) => (
-                <li><svg class="eyes" viewBox="0 0 110 50" aria-hidden="true"><g fill="#000"><circle cx="25" cy="25" r="25" /><circle cx="85" cy="25" r="25" /></g><g fill="#fff"><circle cx="17" cy="33" r="11" /><circle cx="77" cy="33" r="11" /></g></svg><h3>{p.title}</h3><p>{p.line}</p><a class="link" href={p.code}>Read the code<span class="sr-only"> of {p.title}</span></a></li>
+            <h2>More projects</h2>
+            <ul class="cards">
+              {[studymitra, trading].map((p) => (
+                <li>
+                  <div class="board">{p === studymitra ? <StudyMitraMap /> : <TradingChart />}</div>
+                  <div class="words">
+                    <div class="row"><h3>{p.title}</h3><p class="date">{p.when}</p></div>
+                    <p>{p.line}</p>
+                    <ul class="points">{p.points.map((t) => <li>{t}</li>)}</ul>
+                    <div class="row"><p class="dim">{p.tech}</p>{'code' in p && <a class="link" href={p.code}>Read the code<span class="sr-only"> of {p.title}</span></a>}</div>
+                  </div>
+                  {p === trading && <i class="spot perch" data-spot></i>}
+                </li>
               ))}
             </ul>
           </div>
@@ -317,11 +328,14 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
   :global(.side) .crowd { display: block; position: absolute; right: 0; bottom: 0; width: 50vw; height: 8vw; }
 
   /* Phones: swipe through the cards. The next card peeks in from the right. */
-  .small ul { display: flex; gap: .9rem; margin-inline: -1.25rem; padding-inline: 1.25rem; scroll-padding-inline: 1.25rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
-  .small li { flex: 0 0 min(80vw, 21rem); min-height: 44svh; scroll-snap-align: start; background: #fff; color: #000; border-radius: 2.2rem; padding: 1.6rem; display: grid; gap: .7rem; align-content: start; }
-  .eyes { width: 4.2em; margin-bottom: .6em; }
-  .small li:nth-child(2) { background: #d9d9d9; }
-  .small > .spot { margin: auto auto 0; }
+  .cards { display: flex; gap: .9rem; margin-inline: -1.25rem; padding-inline: 1.25rem; scroll-padding-inline: 1.25rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .cards > li { position: relative; flex: 0 0 min(82vw, 21rem); scroll-snap-align: start; background: #fff; color: #000; border-radius: 2.2rem; padding: .8rem .8rem 1.2rem; }
+  .words { display: grid; gap: .5rem; padding: .7rem .6rem 0; } .row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .3rem 1rem; } .perch { display: none; }
+  .board { background: #000; border-radius: 1.5rem; padding: .7rem; } .board :global(svg) { display: block; width: 100%; height: auto; }
+  .cards > li:nth-child(2) { background: #d9d9d9; }
+  .cards .points { margin: .2rem 0; font-size: 1rem; line-height: 1.3; } .cards .dim { color: #505050; } .date { font-size: .95rem; font-weight: 600; color: #505050; } .cards > li p { margin: 0; }
+  @media (max-height: 43rem) { .small > .spot.spot { width: 2.4rem; height: 2.4rem; } .board { padding: .5rem; } .cards > li { padding-bottom: .9rem; } .words { gap: .35rem; padding-top: .5rem; } }
+  .small > .spot { margin: auto auto 0; width: 3.25rem; height: 3.25rem; }
 
   .exp ol { display: grid; gap: 1.6rem; } .exp li + li { border-top: 2px solid #000; padding-top: 1.6rem; } .exp li > div { display: grid; gap: .3rem; max-width: 36ch; padding-right: 3.5rem; } .exp li p { margin: 0; }
   .org { font-weight: 600; } .edu + .edu { margin-top: 1.2rem; } .edu { display: grid; gap: .3rem; }
@@ -392,10 +406,12 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
   :global(.side) .fab .court { width: min(43vw, 96svh); top: 14svh; bottom: calc(8vw + 4svh); } :global(.side) .fab .pic { margin: 0; align-items: center; }
   :global(.side) .fab .shot { width: min(100cqw, 100cqh * var(--r)); }
 
-  :global(.side) .small ul { display: grid; margin-inline: 0; padding-inline: 0; overflow: visible; grid-template-columns: repeat(2, minmax(0, 30vw)); gap: 1.6vw; margin-top: 4svh; font-size: 1.08em; }
-  :global(.side) .small li { border-radius: 2.6em; padding: 1.8em; min-height: 44svh; }
-  :global(.side) .small li:nth-child(2) { translate: 0 4svh; }
-  :global(.side) .small > .spot { position: absolute; left: 12vw; bottom: 0; margin: 0; }
+  :global(.side) .cards { display: grid; margin-inline: 0; padding-inline: 0; overflow: visible; grid-template-columns: 1fr 1fr; gap: 1.6vw; margin-top: 4svh; font-size: clamp(1.05rem, min(1.65vw, 3.2svh), 2rem); }
+  :global(.side) .cards > li { border-radius: 2em; padding: .8em .8em 1.3em; } :global(.side) .words { padding: .9em .8em 0; gap: .5em; } :global(.side) .cards .points { font-size: 1em; margin: .3em 0; gap: .5em; }
+  :global(.side) .date { font-size: .85em; }
+  :global(.side) .board { padding: 1.4svh; border-radius: 1.4em; } :global(.side) .board :global(svg) { height: 25svh; }
+  :global(.side) .small > .spot { display: none; } :global(.side) .perch { display: block; position: absolute; right: 3em; bottom: 100%; width: 11svh; height: 11svh; }
+  @media (max-height: 42rem) { :global(.side) .cards { margin-top: 2svh; } :global(.side) .cards > li { padding: .6em .6em .9em; } :global(.side) .words { padding-top: .6em; gap: .3em; } }
 
   :global(.side) .exp { height: auto; min-height: 100svh; padding-bottom: 14svh; }
   :global(.side) .exp ol { gap: 7svh; margin-top: 6svh; }

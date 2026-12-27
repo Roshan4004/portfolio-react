@@ -111,14 +111,17 @@ export const projects = {
   studymitra: {
     title: 'StudyMitra AI',
     when: 'Ongoing',
-    line: 'Exam helper for Nepali engineering students that will match past questions to the syllabus. In progress.',
+    line: 'Exam prep app for engineering students in Nepal.',
+    points: ['Questions mapped to the syllabus', 'RAG with LangChain and Milvus'],
+    tech: 'Django, React, Redis, Docker',
     code: 'https://github.com/Roshan4004/StudyMitraAI',
   },
-  drive: {
-    title: 'Drive Viewer',
-    when: 'Mar 2026',
-    line: 'Made an old iPad with 1 GB of memory usable for studying again, by streaming PDFs from Google Drive.',
-    code: 'https://github.com/roshan4004/google-drive-pdf-viewer',
+  trading: {
+    title: 'AI Trading Automation',
+    when: 'Feb 2025 – Jan 2026',
+    line: 'Automated trading pipelines using live market data.',
+    points: ['MT5, Finnhub and SEC data', 'Price prediction with LSTM and iTransformer'],
+    tech: 'Python, PyTorch, MT5, Finnhub',
   },
   neptravel: {
     title: 'NepTravelBlog AI',

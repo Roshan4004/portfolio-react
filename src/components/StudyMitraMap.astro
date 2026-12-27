@@ -1,0 +1,18 @@
+---
+// How StudyMitra AI works, from its MVP plan: past papers and syllabus in, questions by chapter out
+const boxes: [number, number, string, string?][] = [
+  [20, 20, 'Past papers'], [230, 20, 'OCR'], [440, 20, 'Milvus'],
+  [20, 118, 'Syllabus'], [230, 118, 'LLM mapping', 'key'], [440, 118, 'PostgreSQL'],
+  [230, 216, 'React app'], [440, 216, 'Django API'],
+];
+---
+<svg viewBox="0 0 640 300" role="img" aria-label="StudyMitra AI architecture. Past papers go through OCR into Milvus. An LLM maps the questions to the syllabus and saves them in PostgreSQL. A Django API serves them to a React app for students.">
+  <g fill="none" stroke="#fff" stroke-width="3.500" stroke-linecap="round" stroke-linejoin="round">
+    {['M204 52H226', 'M414 52H436', 'M204 150H226', 'M414 150H436', 'M320 86V114', 'M530 184V212', 'M436 248H418', 'M226 248H190'].map((d) => <path d={d} />)}
+    <path d="M622 52q12 0 12 14v168q0 14-10 14" />
+  </g>
+  {boxes.map(([x, y, t, k]) => (
+    <g><rect x={x} y={y} width="180" height="64" rx="20" fill={k ? '#ffb000' : '#fff'} /><text x={x + 90} y={y + 41} text-anchor="middle" font-size="26" font-weight="700" fill="#000">{t}</text></g>
+  ))}
+  <path d="M62 300v-46a52 52 0 0 1 104 0v46z" fill="#fff" /><g fill="#000"><circle cx="100" cy="248" r="11" /><circle cx="134" cy="248" r="11" /></g><g fill="#fff"><circle cx="104" cy="244" r="4" /><circle cx="138" cy="244" r="4" /></g><path d="M104 270q13 11 26 0" fill="none" stroke="#000" stroke-width="5" stroke-linecap="round" />
+</svg>
