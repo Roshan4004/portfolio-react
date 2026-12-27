@@ -76,14 +76,24 @@ export const projects = {
   bookmyfutsal: {
     title: 'BookMyFutsal',
     when: 'May 2026',
-    line: 'Find a futsal court, book a slot, and let owners run their venue. Built to replace phone calls and WhatsApp messages.',
+    line: 'Futsal court booking for players and court owners.',
+    points: [
+      'Row-level locking in PostgreSQL to prevent double booking',
+      'Real-time booking updates with Server-Sent Events',
+      'Automatic cancellation of unpaid bookings after 30 minutes',
+    ],
     tech: 'Django, PostgreSQL, React, AWS EC2',
     code: 'https://github.com/roshan4004/book-my-futsal',
   },
   xano: {
     title: 'Manufacturing SaaS backend',
     when: 'Oct 2025 – May 2026',
-    line: 'A manager of one zone should see every machine in it and nothing next door. I built the permissions, the approval engine and the login system.',
+    line: 'Backend architect and developer for a multi-tenant manufacturing SaaS.',
+    points: [
+      'Hierarchical RBAC across plant, location, zone and equipment',
+      'Central approval engine for safety, documents and audits',
+      'Auth with session management and token rotation',
+    ],
     tech: 'Xano, XanoScript, REST APIs',
   },
   fabgen: {

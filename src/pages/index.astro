@@ -2,6 +2,8 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import photo from '../assets/roshan-suit.jpg';
+import xanoCover from '../assets/projects/xano-cover.webp';
+import futsalLogo from '../assets/projects/bookmyfutsal-logo.webp';
 import { profile, roles, projects, quote, education, skills } from '../data/site';
 const { bookmyfutsal: bmf, xano, fabgen, studymitra, drive, neptravel } = projects;
 
@@ -73,31 +75,41 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
           <i class="spot" data-spot></i>
         </section>
 
-        <section id="projects" data-hold class="panel futsal" data-shrink=".5">
+        <section id="projects" data-hold class="panel proj futsal" data-shrink=".5">
           <div class="in">
             <h2>{bmf.title}</h2>
+            <p class="when">{bmf.when}</p>
             <p>{bmf.line}</p>
-            <p>If two people book the same slot at the same moment, only one gets it.</p>
+            <ul class="points">{bmf.points.map((t) => <li>{t}</li>)}</ul>
+            <p class="dim">{bmf.tech}</p>
             <p><a class="link" href={bmf.code}>Read the code</a></p>
           </div>
-          <div class="art duel" aria-hidden="true">
+          <div class="art court">
+            <div class="pic" style={`--r:${futsalLogo.width / futsalLogo.height}`}><Image class="shot" loading="eager" src={futsalLogo} alt="BookMyFutsal logo" widths={[400, 800]} quality={90} sizes="(max-width: 56rem) 70vw, 34vw" /></div>
+            <div class="duel" aria-hidden="true">
             <div class="who a"><span class="say"><b>7 PM please</b><b>Booked</b></span>
               <svg viewBox="0 0 200 230"><path d="M0 230V100a100 100 0 0 1 200 0v130z" fill="#000" /><g fill="#fff"><circle cx="112" cy="88" r="21" /><circle cx="164" cy="88" r="21" /></g><g fill="#000"><circle cx="121" cy="95" r="10" /><circle cx="173" cy="95" r="10" /></g></svg></div>
             <i class="spot" data-spot></i>
             <div class="who b"><span class="say"><b>7 PM please</b><b>Already taken</b></span>
               <svg viewBox="0 0 200 230"><path d="M0 230V100a100 100 0 0 1 200 0v130z" fill="#cfcfcf" /><g fill="#fff"><circle cx="36" cy="88" r="21" /><circle cx="88" cy="88" r="21" /></g><g fill="#000"><circle cx="27" cy="95" r="10" /><circle cx="79" cy="95" r="10" /></g></svg></div>
           </div>
+          </div>
         </section>
 
-        <section data-from="right" data-hold class="panel dark xano" data-shrink=".5">
+        <section data-from="right" data-hold class="panel dark proj xano" data-shrink=".5">
           <div class="in">
             <h2>{xano.title}</h2>
+            <p class="when">{xano.when}</p>
             <p>{xano.line}</p>
-            <p class="dim">Built in Xano, {xano.when}. Rated 4/5 by the client.</p>
+            <ul class="points">{xano.points.map((t) => <li>{t}</li>)}</ul>
+            <p class="dim">{xano.tech}</p>
           </div>
-          <div class="art zones" aria-hidden="true">
+          <div class="art court">
+            <div class="pic" style={`--r:${xanoCover.width / xanoCover.height}`}><Image class="shot" loading="eager" src={xanoCover} alt="Xano backend architecture: audit, document, safety and action log modules on one login and permission layer" widths={[400, 924]} quality={90} sizes="(max-width: 56rem) 70vw, 36vw" /></div>
+            <div class="zones" aria-hidden="true">
             <div class="zone on"><i class="spot" data-spot></i><span>Zone A manager</span><div>{[1, 2, 3].map(() => <svg viewBox="0 0 100 110"><rect width="100" height="130" rx="32" fill="#fff" /><circle cx="33" cy="46" r="8" /><circle cx="67" cy="46" r="8" /><path d="M36 66q14 13 28 0" fill="none" stroke="#000" stroke-width="6" stroke-linecap="round" /></svg>)}</div></div>
             <div class="zone"><span>Zone B, locked</span><div>{[1, 2, 3].map(() => <svg viewBox="0 0 100 110"><rect width="100" height="130" rx="32" fill="#3a3a3a" /><path d="M23 48h20M57 48h20" stroke="#8a8a8a" stroke-width="6" stroke-linecap="round" /></svg>)}</div></div>
+          </div>
           </div>
         </section>
 
@@ -105,8 +117,9 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
           <div class="in">
             <div>
               <h2>{fabgen.title}</h2>
+            <p class="when">{fabgen.when}</p>
               <p>{fabgen.line}</p>
-              <p class="dim">{fabgen.tech}. {fabgen.when}.</p>
+              <p class="dim">{fabgen.tech}</p>
               <p><a class="link" href={fabgen.live}>Visit thefabgen.com</a></p>
             </div>
             <figure>
@@ -205,7 +218,8 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
   .ball { position: absolute; left: 0; top: 0; width: 360px; height: 360px; z-index: 5; pointer-events: none; transform-origin: 0 0; visibility: hidden; will-change: transform; }
   .spot { display: block; width: 4rem; height: 4rem; }
   .dim { color: #5c5c5c; } .dark .dim { color: #b0b0b0; }
-  h2 { font-size: clamp(2.5rem, 11vw, 3.4rem); line-height: 1; margin-bottom: 1.2rem; }
+  h2 { font-size: clamp(2.1rem, 9.2vw, 3.2rem); line-height: 1; margin-bottom: 1.1rem; }
+  h2:has(+ .when) { margin-bottom: .5rem; } .panel .in .when { font-size: 1rem; font-weight: 600; color: #5c5c5c; margin-bottom: .9rem; } .dark .in .when { color: #b0b0b0; }
   h3 { font-family: var(--title); font-weight: var(--title-w); letter-spacing: var(--title-track); font-size: 1.45rem; line-height: 1.15; }
   .link { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; font-weight: 600; }
   .acts { display: flex; flex-wrap: wrap; gap: .7rem; }
@@ -227,9 +241,19 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
   .about .in p { font-size: clamp(1.15rem, 2.9vw, 1.6rem); line-height: 1.45; }
   .about > .spot { position: absolute; left: .75rem; bottom: 0; }
 
-  .futsal { padding-bottom: 0; }
-  .duel { display: flex; align-items: flex-end; justify-content: space-between; margin-top: auto; padding-top: 7rem; }
-  .who { position: relative; width: 34vw; } .who svg { display: block; width: 100%; }
+  .futsal { padding-bottom: 0; } .proj .in :is(p, li) { font-size: clamp(1.15rem, 2.7vw, 1.5rem); line-height: 1.35; }
+  .points { list-style: none; padding: 0; margin: 1.1rem 0; display: grid; gap: .6rem; font-weight: 600; } .points + p { margin-top: 0; }
+  .points li { position: relative; padding-left: 1.5em; } .points li::before { content: ''; position: absolute; left: 0; top: .33em; width: .7em; height: .7em; border-radius: 50%; background: var(--marigold); }
+  .proj { padding-bottom: 0; }
+  .court { flex: 1; display: flex; flex-direction: column; margin-top: 1.2rem; }
+  /* The cover takes the space that is left, so a project always fits one screen */
+  .pic { flex: 1 1 0; min-height: 8.5rem; container-type: size; display: flex; justify-content: flex-end; align-items: flex-end; padding-bottom: 1.2rem; }
+  .shot { display: block; width: min(100cqw - 4.4rem, 100cqh * var(--r), 30rem); height: auto; }
+  .xano .shot { border-radius: 1rem; box-shadow: 0 0 0 2px #333; }
+  :global(html:not(.side)) :is(.duel, .zones) { position: absolute; left: 0; bottom: 0; padding: 0; }
+  :global(html:not(.side)) :is(.who, .zone:not(.on), .zone span, .zone > div) { display: none; }
+  .duel { display: flex; align-items: flex-end; justify-content: space-between; padding-top: 5rem; }
+  .who { position: relative; width: min(34vw, 17svh); } .who svg { display: block; width: 100%; }
   .say { position: absolute; bottom: calc(100% + .8rem); left: 0; display: grid; justify-items: start; font-weight: 650; line-height: 1.2; white-space: nowrap; }
   .who.b .say { left: auto; right: 0; justify-items: end; }
   .say b { grid-area: 1/1; padding: .6rem 1rem; border-radius: 1.4rem; background: #ececec; transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out); }
@@ -241,7 +265,6 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
 
   .xano { padding-bottom: 0; }
   .zones { display: grid; gap: 2rem; margin-top: auto; padding-top: 2.5rem; }
-  @media (max-height: 49.99rem) { .zones { grid-template-columns: 1fr 1fr; gap: 1.2rem; align-items: end; } .zone > div { gap: .35rem !important; } .zone svg { width: calc((100% - .7rem) / 3) !important; } }
   .zone > div { display: flex; gap: .6rem; align-items: flex-end; } .zone svg { width: 5.5rem; display: block; }
   .zone span { display: block; font-weight: 650; margin-block: .5rem .9rem; } .zone:not(.on) span { color: #9a9a9a; }
 
@@ -252,7 +275,7 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
 
   .keep { white-space: nowrap; }
   .fab { padding-bottom: 0; } .crowd { display: block; flex: 1 1 0; min-height: 3rem; max-height: 8rem; width: calc(100% + 2.5rem); margin: auto -1.25rem 0; }
-  :global(.side) .crowd { position: absolute; inset: auto 0 0; width: 100%; height: auto; max-height: none; margin: 0; }
+  :global(.side) .crowd { position: absolute; inset: auto 0 min(0px, 25svh - 16vw); width: 100%; height: auto; max-height: none; margin: 0; }
 
   /* Phones: swipe through the cards. The next card peeks in from the right. */
   .small ul { display: flex; gap: .9rem; margin-inline: -1.25rem; padding-inline: 1.25rem; scroll-padding-inline: 1.25rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
@@ -287,6 +310,7 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
   :global(.side) .track { height: 100%; }
   :global(.side) .panel { --p: clamp(2rem, 5vw, 6rem); display: block; position: absolute; left: 0; top: 0; width: var(--w, 100vw); height: 100svh; min-height: 0; will-change: transform; padding: clamp(5.5rem, 15svh, 9rem) var(--p) 0; font-size: clamp(1rem, 1.36vw, 1.6rem); }
   :global(.side) h2 { font-size: min(6vw, 11svh); line-height: .98; margin-bottom: 3svh; }
+  :global(.side) h2:has(+ .when) { margin-bottom: 1.4svh; } :global(.side) .panel .in .when { font-size: clamp(1.05rem, min(1.35vw, 2.6svh), 1.6rem); margin-bottom: 2.4svh; }
   :global(.side) h3 { font-size: 1.35em; }
   :global(.side) .spot:not(.stop) { width: 13svh; height: 13svh; }
 
@@ -305,14 +329,19 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
   :global(.side) .me { width: auto; height: min(78svh, 46vw); max-height: none; aspect-ratio: 4/5; margin: 0; align-self: end; justify-self: center; }
   :global(.side) .about > .spot { left: 41vw; }
 
-  :global(.side) .futsal .in, :global(.side) .xano .in { max-width: 30em; }
-  :global(.side) .futsal .in { max-width: none; } :global(.side) .futsal .in p { max-width: 26em; }
-  :global(.side) .duel { padding: 0; position: absolute; right: var(--p); bottom: 0; width: 52vw; margin: 0; justify-content: flex-end; gap: 1.5vw; }
-  :global(.side) .who { width: min(19vw, 42svh); }
-  :global(.side) .zones { padding: 0; position: absolute; right: var(--p); bottom: 0; width: 50vw; margin: 0; grid-template-columns: 1fr 1fr; align-items: end; gap: 3vw; }
-  :global(.side) .zone .spot:not(.stop) { width: 17svh; height: 17svh; margin-inline: auto; }
-  :global(.side) .zone span { text-align: center; margin-block: 1.5svh 3svh; }
-  :global(.side) .zone > div { gap: .8vw; } :global(.side) .zone svg { width: 100%; min-width: 0; }
+  :global(.side) .proj .in { max-width: none; } :global(.side) .proj h2 { max-width: 44vw; }
+  :global(.side) .proj .in :is(p, li) { max-width: min(28em, 38.5vw); font-size: clamp(1.25rem, min(1.7vw, 3.3svh), 2.1rem); }
+  :global(.side) .points { margin: 3svh 0; gap: 1.5svh; }
+  :global(.side) .court { position: absolute; right: var(--p); top: 13svh; bottom: 0; width: min(43vw, 78svh); margin: 0; }
+  :global(.side) .pic { min-height: 0; justify-content: center; align-items: flex-start; padding: 0; margin-bottom: 9svh; } :global(.side) .xano .pic { margin-bottom: 2svh; }
+  :global(.side) .shot { width: min(100cqw, 100cqh * var(--r), 52svh * var(--r)); }
+  :global(.side) .duel { padding: 0 1vw; justify-content: space-around; }
+  :global(.side) .who { width: min(9vw, 17svh); }
+  :global(.side) .duel .spot:not(.stop) { width: min(5.5vw, 10svh); height: min(5.5vw, 10svh); }
+  :global(.side) .zones { padding: 0; margin: 0; grid-template-columns: 1fr 1fr; align-items: end; gap: 3vw; }
+  :global(.side) .zone .spot:not(.stop) { width: min(5.5vw, 10svh); height: min(5.5vw, 10svh); margin-inline: auto; }
+  :global(.side) .zone span { text-align: center; margin-block: 1svh 1.5svh; }
+  :global(.side) .zone > div { gap: .6vw; justify-content: center; } :global(.side) .zone svg { width: min(5vw, 9svh); }
 
   :global(.side) .fab .in { display: grid; grid-template-columns: 5fr 7fr; gap: 6vw; }
   :global(.side) figure { margin: 0; }
