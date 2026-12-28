@@ -1,0 +1,69 @@
+---
+# Title, line, date and code link come from src/data/site.ts, because this project is on the home page
+facts: [In development, 12 engineering programs]
+tools:
+  Data: [Python, PostgreSQL, Milvus]
+  AI: [Gemini, LangChain, Unstructured OCR, BGE embeddings]
+  App: [Django, React, Docker]
+next: ai-trading
+---
+import QuestionsByChapter from '../../components/studymitra/QuestionsByChapter.astro';
+
+<Layers
+  layers={[
+    { name: 'What goes in', items: [['Past papers', 'Scanned PDFs, read with OCR'], ['Syllabus pages', 'Chapters, subtopics, hours and marks']] },
+    { name: 'LLM mapping', text: 'Gives every question its chapter and counts how often it was asked', tone: 'hot' },
+    { name: 'Where it is saved', items: [['PostgreSQL', 'Subjects, chapters, papers and questions'], ['Milvus', 'Embeddings for the search']] },
+    { name: 'Next: the web app', items: [['Django API', 'Sends questions by chapter'], ['React app', 'Where students study']], tone: 'next' },
+  ]}
+/>
+
+<Part title="Questions by chapter">
+
+<QuestionsByChapter />
+
+- Real exam questions, the most repeated ones first
+- Every dot is one exam
+
+</Part>
+
+<Part title="Syllabus loader">
+
+<Steps
+  items={[
+    ['Subjects', 'Collects the subjects of a program, semester by semester.'],
+    ['Chapters', 'Reads each syllabus page: chapters, subtopics, hours and marks.'],
+    ['Gemini', 'Reads the pages with a different layout and returns JSON.'],
+    ['Check', 'I look at what Gemini found and accept or skip it.'],
+    ['Save', 'Goes into PostgreSQL. Chapters that exist are updated.'],
+  ]}
+/>
+
+</Part>
+
+<Part title="Reading scanned papers">
+
+<Steps
+  items={[
+    ['Load', 'The PDF is loaded from Google Drive.'],
+    ['Split', 'Two pages on one scan are cut into separate pages.'],
+    ['OCR', 'Unstructured reads the text in high resolution mode.'],
+    ['Clean', 'CamScanner marks, footers and images are removed.'],
+    ['Embed', 'The text is cut into chunks and embedded with BGE.'],
+  ]}
+/>
+
+</Part>
+
+<Part title="What is next">
+
+<Events
+  items={[
+    ['Web app', 'Past questions by chapter, with a filter for the exam year.'],
+    ['AI answers', 'Written with the student’s own Gemini or GPT key.'],
+    ['Timetable', 'A study plan for the days between exams.'],
+    ['Paper prediction', 'Likely questions, based on past papers.'],
+  ]}
+/>
+
+</Part>

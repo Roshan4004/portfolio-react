@@ -1,0 +1,64 @@
+---
+// Pick a chapter and see its most repeated exam questions. The ball rolls to the chapter. Every dot is one exam
+import Ball from '../Ball.astro';
+import { chapters, years } from '../../data/questions';
+const first = 4, span = years.to - years.from; // chapter 4 has the most repeated question
+---
+<div class="demo" data-questions>
+  <p class="subject">Instrumentation</p>
+  <fieldset>
+    <legend>Chapter</legend>
+    <div class="chapters">{chapters.map((c) => <label><input type="radio" name="chapter" value={c.no} checked={c.no === first} aria-label={`Chapter ${c.no}: ${c.name}`} /><span>{c.no}</span></label>)}</div>
+    <div class="track"><Ball class="ball" /></div>
+  </fieldset>
+  <div class="lists">
+    {chapters.map((c) => <section data-list={c.no} class:list={{ on: c.no === first }}>
+      <h3>{c.name}</h3>
+      <ol>{c.questions.map(([text, asked]) => <li>
+        <p>{text}</p>
+        <b>Asked {asked.length === 1 ? 'once' : `${asked.length} times`}</b>
+        <div class="years" role="img" aria-label={asked.map(([y, m]) => `${m} ${y}`).join(', ')}>
+          {asked.map(([y], k) => <i style={`--x: ${(y - years.from) / span}; --up: ${asked.slice(0, k).filter((a) => a[0] === y).length}`}></i>)}
+          <small>{years.from}</small><small>{years.to}</small>
+        </div>
+      </li>)}</ol>
+    </section>)}
+  </div>
+</div>
+<style>
+  .demo { display: grid; gap: 1rem; padding: 1.2rem 1rem 1rem; border-radius: 1.8rem; background: #000; color: #fff; }
+  .subject { font-family: var(--title); font-weight: var(--title-w); letter-spacing: var(--title-track); font-size: 1.35em; line-height: 1.1; padding-inline: .2rem; }
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; } legend { padding: 0 .2rem .5rem; font-weight: 600; color: #b8b8b8; }
+  .chapters { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .5rem; }
+  label { position: relative; cursor: pointer; } input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  label span { display: grid; place-items: center; min-height: 3rem; border-radius: .9rem; background: #1a1a1a; font-weight: 750; font-size: 1.1em; transition: background 160ms ease, color 160ms ease; }
+  input:checked + span { background: #fff; color: #000; } input:focus-visible + span { outline: 3px solid var(--marigold); outline-offset: 3px; }
+  .track { position: relative; height: 1.8rem; margin-top: .5rem; border-bottom: 3px solid #3a3a3a; }
+  .track :global(.ball) { position: absolute; left: 0; bottom: 0; width: 1.8rem; height: 1.8rem; transition: transform 500ms cubic-bezier(.77, 0, .175, 1); }
+  .lists { display: grid; } section { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity 200ms ease; } section.on { visibility: visible; opacity: 1; }
+  h3 { font-family: var(--title); font-weight: var(--title-w); letter-spacing: var(--title-track); font-size: 1.15em; line-height: 1.25; padding: .2rem .2rem .8rem; }
+  ol { display: grid; gap: .6rem; } li { display: grid; gap: .5rem; padding: .9rem 1rem .7rem; border-radius: 1.1rem; background: #fff; color: #000; }
+  li p { font-weight: 600; line-height: 1.35; } li b { justify-self: start; padding: .1em .75em; border-radius: 99px; background: var(--marigold); font-weight: 750; }
+  .years { position: relative; height: 3.4rem; margin-inline: .45rem; } .years::before { content: ''; position: absolute; left: -.45rem; right: -.45rem; bottom: 1.3rem; height: 2px; background: #000; }
+  .years i { position: absolute; left: calc(var(--x) * 100%); bottom: calc(1.55rem + var(--up) * .95rem); width: .8rem; height: .8rem; margin-left: -.4rem; border-radius: 50%; background: #000; }
+  small { position: absolute; bottom: 0; left: -.45rem; font-size: .8rem; line-height: 1; font-weight: 600; color: #5c5c5c; } small:last-child { left: auto; right: -.45rem; }
+  @media (min-width: 40rem) {
+    .demo { padding: 1.4em; gap: 1em; border-radius: 2.2rem; }
+    li { grid-template-columns: 1fr minmax(0, 15em); column-gap: 1.6em; padding: 1em 1.2em .9em; } li p { grid-column: 1; } li b { grid-column: 1; align-self: end; } .years { grid-column: 2; grid-row: 1 / 3; align-self: center; }
+  }
+  @media (prefers-reduced-motion: reduce) { .track :global(.ball) { transition: none; } }
+</style>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-questions]')!, ball = root.querySelector<SVGElement>('[data-ball]')!;
+  const inputs = [...root.querySelectorAll<HTMLInputElement>('input')], lists = [...root.querySelectorAll<HTMLElement>('[data-list]')];
+  function show(smooth = true) {
+    const input = inputs.find((i) => i.checked)!, r = input.parentElement!.getBoundingClientRect(), track = ball.parentElement!.getBoundingClientRect(), size = ball.getBoundingClientRect().width && parseFloat(getComputedStyle(ball).width);
+    const x = r.left - track.left + r.width / 2 - size / 2;
+    ball.style.transitionDuration = smooth ? '' : '0s';
+    ball.style.transform = `translateX(${x}px) rotate(${(x / size) * 114}deg)`;
+    lists.forEach((l) => l.classList.toggle('on', l.dataset.list === input.value));
+  }
+  inputs.forEach((i) => i.addEventListener('change', () => show()));
+  show(false);
+  new ResizeObserver(() => show(false)).observe(root);
+</script>

@@ -8,10 +8,16 @@ tools:
   API: [REST, JWT]
 next: neptravelblog
 ---
-import ModuleMap from '../../components/xano/ModuleMap.astro';
 import AccessTree from '../../components/xano/AccessTree.astro';
 
-<ModuleMap />
+<Layers
+  layers={[
+    { name: 'Users and companies', text: 'Multi-tenant: every company has its own users and data', tone: 'dark' },
+    { name: 'Shared by every module', items: [['RBAC', 'Who can open what'], ['Approval engine', 'Who has to approve'], ['Settings', 'Lists and options of each company']] },
+    { name: 'Modules', items: [['Safety and risk', 'Sends corrective actions'], ['Audits and inspections', 'Sends findings'], ['Document control', 'Sends review tasks'], ['Equipment and calibration', 'Sends maintenance tasks'], ['Tickets and knowledge base', 'Sends support requests']] },
+    { name: 'Action log', text: 'Tasks from every module in one place', tone: 'hot' },
+  ]}
+/>
 
 <Part title="RBAC by location">
 
