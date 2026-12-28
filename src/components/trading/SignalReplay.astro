@@ -1,0 +1,92 @@
+---
+// Replays five trading days of the stochastic strategy. The ball rides the price, buy and sell marks appear on the way.
+// Everything is visible before Play is pressed, so nothing is hidden from people who only scroll
+import Ball from '../Ball.astro';
+import { close, days, ema, signals, stoch } from '../../data/signals';
+const n = close.length, all = [...close, ...ema], hi = Math.max(...all) + 1.6, lo = Math.min(...all) - 0.4;
+const x = (i: number) => +((i / (n - 1)) * 100).toFixed(2), y = (v: number) => +(((hi - v) / (hi - lo)) * 100).toFixed(2);
+const line = (list: number[], up: (v: number) => number) => 'M' + list.map((v, i) => `${x(i)} ${up(v)}`).join('L');
+const trades = signals.flatMap((s, i) => (s.type === 'Exit' ? [] : [[s, signals[i + 1]]]));
+---
+<div class="demo" data-replay data-hi={hi} data-lo={lo}>
+  <div class="top"><p class="name">NVDA <span>15 minute candles</span></p><p class="now"><b data-price>${close[n - 1].toFixed(2)}</b><span data-day>{days[4]}</span></p></div>
+  <div class="charts" role="img" aria-label="NVDA share price from 7 to 13 February 2025 with the 100 candle average, the buy and sell signals, and the stochastic line below">
+    <div class="plot price">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="ema" d={line(ema, y)} /><path class="dim" d={line(close, y)} /></svg>
+      <svg class="lit" viewBox="0 0 100 100" preserveAspectRatio="none"><path d={line(close, y)} /></svg>
+      {signals.map((s) => <i class:list={['mark', s.type.toLowerCase()]} data-at={s.at} style={`left: ${x(s.at)}%; top: ${y(s.price)}%`}>{s.type !== 'Exit' && <b>{s.type}</b>}</i>)}
+      <Ball class="ball" />
+    </div>
+    <div class="plot stoch">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="level" d="M0 20H100M0 80H100" /><path class="dim" d={line(stoch, (v) => 100 - v)} /></svg>
+      <svg class="lit" viewBox="0 0 100 100" preserveAspectRatio="none"><path d={line(stoch, (v) => 100 - v)} /></svg>
+    </div>
+    <div class="days">{days.map((d) => <span>{d}</span>)}</div>
+  </div>
+  <ul class="key"><li class="k1">Price</li><li class="k2">EMA 100</li><li class="k3">Stochastic, with lines at 20 and 80</li></ul>
+  <button type="button" data-go>Play</button>
+  <ol>{trades.map((t) => <li>{t.map((s) => <p data-at={s.at}><b class={s.type.toLowerCase()}>{s.type}</b><strong>${s.price.toFixed(2)}</strong><span>{s.time}</span></p>)}</li>)}</ol>
+</div>
+<style>
+  .demo { display: grid; gap: 1rem; padding: 1.2rem 1rem 1rem; border-radius: 1.8rem; background: #000; color: #fff; }
+  .top { display: flex; justify-content: space-between; align-items: end; gap: 1em; padding-inline: .2rem; }
+  .name { font-family: var(--title); font-weight: var(--title-w); letter-spacing: var(--title-track); font-size: 1.35em; line-height: 1.1; } .name span { display: block; font-family: var(--text); font-weight: 600; letter-spacing: 0; font-size: 1rem; color: #b8b8b8; margin-top: .3em; }
+  .now { text-align: right; line-height: 1.1; font-variant-numeric: tabular-nums; } .now b { display: block; font-size: 1.35em; font-weight: 750; } .now span { display: block; font-weight: 600; color: #b8b8b8; margin-top: .3em; }
+  .charts { --p: 100%; display: grid; margin-inline: 1.1rem; }
+  .plot { position: relative; } .price { height: 15rem; } .stoch { height: 5.5rem; margin-top: 1rem; }
+  svg:not([data-ball]) { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; } path { vector-effect: non-scaling-stroke; }
+  .lit { clip-path: inset(-1rem calc(100% - var(--p)) -1rem -1rem); } .price .lit { stroke: #fff; } .stoch .lit { stroke: var(--marigold); }
+  .dim { stroke: #3d3d3d; } .ema { stroke: #8c8c8c; stroke-width: 2; stroke-dasharray: 5 6; } .level { stroke: #3d3d3d; stroke-width: 2; stroke-dasharray: 5 6; }
+  .mark { position: absolute; width: 1rem; height: 1rem; margin: -.5rem; border-radius: 50%; border: 3px solid #fff; background: #000; transition: opacity 180ms ease; } .mark.buy { background: var(--marigold); } .mark.sell { background: #fff; }
+  .mark b { position: absolute; left: 50%; top: 1.35rem; transform: translateX(-50%); } .mark.sell b { top: auto; bottom: 1.35rem; transform: translateX(-85%); } .mark.off { opacity: 0; }
+  .mark b, p b.buy, p b.sell, p b.exit { font-style: normal; font-weight: 750; line-height: 1.3; padding: .1em .7em; border-radius: 99px; background: var(--marigold); color: #000; } .mark.sell b { background: #fff; }
+  .price :global(.ball) { position: absolute; left: -1.1rem; top: -1.1rem; width: 2.2rem; height: 2.2rem; }
+  .days { display: grid; grid-template-columns: repeat(5, 1fr); margin-top: .8rem; padding-top: .5rem; border-top: 3px solid #3a3a3a; font-weight: 600; font-size: .92em; color: #b8b8b8; }
+  .key { display: flex; flex-wrap: wrap; gap: .3em 1.3em; padding-inline: .2rem; font-weight: 600; font-size: .92em; } .key li::before { content: ''; display: inline-block; vertical-align: .22em; width: 1.3em; margin-right: .5em; border-top: 3px solid #fff; } .key .k2::before { border-top-style: dashed; border-color: #8c8c8c; } .key .k3::before { border-color: var(--marigold); }
+  ol { display: grid; gap: .6rem; } ol li { display: grid; gap: .5rem; padding: .8rem 1rem; border-radius: 1.1rem; background: #fff; color: #000; }
+  ol p { display: grid; grid-template-columns: 4rem 5.2rem 1fr; align-items: center; transition: opacity 180ms ease; } ol p.off { opacity: .28; } ol b { justify-self: start; } p b.sell { background: #000; color: #fff; } p b.exit { background: #ececec; }
+  strong { font-weight: 750; font-variant-numeric: tabular-nums; } ol span { text-align: right; font-weight: 600; color: #5c5c5c; }
+  button { min-height: 3.2rem; border-radius: 1rem; background: var(--marigold); color: #000; font-weight: 750; cursor: pointer; transition: transform 160ms var(--ease-out); } button:active { transform: scale(.98); }
+  @media (min-width: 40rem) { .demo { padding: 1.4em; border-radius: 2.2rem; } .price { height: 17rem; } .stoch { height: 6rem; } }
+  @media (min-width: 75rem) { ol { grid-template-columns: repeat(3, 1fr); } ol p { grid-template-columns: auto 1fr; gap: .1em .7em; } ol span { grid-column: 1 / -1; text-align: left; } ol strong { justify-self: end; } }
+</style>
+<script>
+  import { close, days, signals } from '../../data/signals';
+  const root = document.querySelector<HTMLElement>('[data-replay]')!, plot = root.querySelector<HTMLElement>('.price')!, charts = root.querySelector<HTMLElement>('.charts')!;
+  const ball = root.querySelector<SVGElement>('[data-ball]')!, go = root.querySelector<HTMLButtonElement>('[data-go]')!, price = root.querySelector('[data-price]')!, day = root.querySelector('[data-day]')!;
+  const marks = [...root.querySelectorAll<HTMLElement>('[data-at]')].map((el) => ({ el, at: Number(el.dataset.at) }));
+  const hi = Number(root.dataset.hi), lo = Number(root.dataset.lo), end = close.length - 1, stops = signals.map((s) => s.at);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let at = end, playing = false, hold = 0, last = 0;
+
+  function draw() {
+    const i = Math.min(Math.floor(at), end), next = Math.min(i + 1, end), value = close[i] + (close[next] - close[i]) * (at - i);
+    const x = (at / end) * plot.clientWidth, y = ((hi - value) / (hi - lo)) * plot.clientHeight;
+    charts.style.setProperty('--p', `${(at / end) * 100}%`);
+    ball.style.transform = `translate(${x}px, ${y}px) rotate(${(x / ball.clientWidth) * 114}deg)`;
+    price.textContent = `$${close[i].toFixed(2)}`; day.textContent = days[Math.floor(i / 26)];
+    marks.forEach((m) => m.el.classList.toggle('off', m.at > at));
+  }
+  // 14 candles a second, with a short stop on every signal. Reduced motion goes from signal to signal without the ride
+  function tick(now: number) {
+    if (!playing) return;
+    const step = Math.min(now - last, 60); last = now;
+    if (hold > 0) hold -= step;
+    else {
+      const stop = stops.find((s) => s > at) ?? end, to = calm.matches ? stop : at + (step / 1000) * 14;
+      at = Math.min(to, stop);
+      if (at === stop) hold = calm.matches ? 1100 : 650;
+      draw();
+      if (at >= end) { playing = false; go.textContent = 'Play again'; return; }
+    }
+    requestAnimationFrame(tick);
+  }
+  go.addEventListener('click', () => {
+    playing = !playing; go.textContent = playing ? 'Pause' : 'Play';
+    if (!playing) return;
+    if (at >= end) { at = 0; hold = 300; draw(); }
+    last = performance.now(); requestAnimationFrame(tick);
+  });
+  draw();
+  new ResizeObserver(draw).observe(plot);
+</script>

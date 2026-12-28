@@ -1,0 +1,9 @@
+---
+// The NVDA chart from the home page in a black panel
+import TradingChart from '../TradingChart.astro';
+---
+<div><TradingChart /></div>
+<style>
+  div { padding: 1rem; border-radius: 1.8rem; background: #000; } div :global(svg) { display: block; width: 100%; height: auto; }
+  @media (min-width: 40rem) { div { padding: 1.4em; border-radius: 2.2rem; } }
+</style>
