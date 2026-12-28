@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
-interface Props { title: string; description: string }
-const { title, description } = Astro.props;
+interface Props { title: string; description: string; skip?: { to: string; text: string } }
+const { title, description, skip = { to: '#projects', text: 'Skip to my projects' } } = Astro.props;
 // Set in .env: 1+3 (bubbly big headings) or 3 (clean everywhere)
 const font = import.meta.env.PUBLIC_FONT === '3' ? 'clean' : 'mix';
 ---
@@ -16,7 +16,7 @@ const font = import.meta.env.PUBLIC_FONT === '3' ? 'clean' : 'mix';
     <meta name="robots" content="noindex" />
   </head>
   <body>
-    <a href="#projects" class="skip">Skip to my projects</a>
+    <a href={skip.to} class="skip">{skip.text}</a>
     <slot />
   </body>
 </html>

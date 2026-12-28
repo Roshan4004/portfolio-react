@@ -1,0 +1,13 @@
+---
+// One part of a project page: heading on the left, content on the right
+const { title } = Astro.props as { title: string };
+---
+<section><h2>{title}</h2><div class="body"><slot /></div></section>
+<style>
+  section { padding-top: clamp(1.6rem, 3vw, 3rem); margin-top: clamp(2.6rem, 5vw, 5.5rem); border-top: 2px solid #000; display: grid; gap: 1.2rem; }
+  h2 { font-size: clamp(1.9rem, 3.3vw, 3.9rem); line-height: 1; }
+  .body { display: grid; gap: clamp(1.4rem, 2.2vw, 2.4rem); min-width: 0; }
+  .body :global(.points) { list-style: none; padding: 0; margin: 0; display: grid; gap: .6em; font-weight: 600; line-height: 1.4; max-width: 38em; }
+  .body :global(.points li) { position: relative; padding-left: 1.5em; } .body :global(.points li::before) { content: ''; position: absolute; left: 0; top: .38em; width: .65em; height: .65em; border-radius: 50%; background: var(--marigold); }
+  @media (min-width: 56rem) { section { grid-template-columns: 4fr 9fr; column-gap: 4vw; } h2 { position: sticky; top: 6rem; align-self: start; } }
+</style>

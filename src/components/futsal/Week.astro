@@ -1,0 +1,12 @@
+---
+// The slots that exist on any day: the next 7 days, one new day added every night
+const days = Array.from({ length: 7 }, (_, i) => i + 1);
+---
+<div class="week" role="img" aria-label="Slots exist for the next 7 days. Every night the job adds day 7.">
+  <span class="now">Today</span>{days.map((d) => <span class:list={{ new: d === 7 }}><b>+{d}</b>{d === 7 && <em>new</em>}</span>)}
+</div>
+<style>
+  .week { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; font-weight: 700; }
+  span { display: grid; place-items: center; align-content: center; min-height: 4.2rem; border-radius: 1rem; background: #ececec; line-height: 1.15; } .now { background: #000; color: #fff; } .new { background: var(--marigold); } em { font-style: normal; font-size: .85em; }
+  @media (min-width: 40rem) { .week { grid-template-columns: repeat(8, 1fr); } span { min-height: 5.2rem; } }
+</style>

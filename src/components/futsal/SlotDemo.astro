@@ -1,0 +1,76 @@
+---
+// Two players book the same slot at the same moment. The ball is the row lock: whoever holds it gets the slot.
+const pent = (cx: number, cy: number, r: number, turn: number) =>
+  Array.from({ length: 5 }, (_, i) => { const a = ((turn + i * 72) * Math.PI) / 180; return `${(cx + r * Math.sin(a)).toFixed(1)},${(cy - r * Math.cos(a)).toFixed(1)}`; }).join(' ');
+const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (d * Math.PI) / 180; return { d, x: 36 + 33 * Math.sin(a), y: 36 - 33 * Math.cos(a), sx: 36 + 11 * Math.sin(a), sy: 36 - 11 * Math.cos(a) }; });
+---
+<div class="demo" data-demo>
+  <div class="slot"><span>Slot</span><b>6:00 – 7:00 PM</b><em data-state>Open</em><i data-rest></i></div>
+  {[1, 2].map((n) => <div class="who" data-who><h3>Player {n}<i data-rest></i></h3><ol data-log></ol></div>)}
+  <button type="button" data-go>Book at the same time</button>
+  <p class="sr-only" role="status" data-say></p>
+  <svg class="ball" data-ball viewBox="0 0 72 72" aria-hidden="true">
+    <circle cx="36" cy="36" r="36" fill="#ffb000" /><clipPath id="demo-edge"><circle cx="36" cy="36" r="36" /></clipPath>
+    <g clip-path="url(#demo-edge)" stroke="#000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><polygon points={pent(36, 36, 10.5, 0)} />{rim.map((r) => <><line x1={r.sx} y1={r.sy} x2={r.x} y2={r.y} stroke-width="2.2" /><polygon points={pent(r.x, r.y, 11, r.d + 36)} /></>)}</g>
+    <circle cx="36" cy="36" r="34" fill="none" stroke="#ffb000" stroke-width="4" />
+  </svg>
+</div>
+<style>
+  .demo { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; padding: 1rem; border-radius: 1.8rem; background: #000; color: #fff; }
+  .slot, button { grid-column: 1 / -1; }
+  .slot { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: .1rem .8rem; padding: .9rem 1.1rem; border-radius: 1.1rem; background: #fff; color: #000; transition: background 200ms ease; }
+  .slot span { width: 100%; font-weight: 600; font-size: .9em; } .slot b { font-weight: 750; font-size: 1.35em; line-height: 1.2; }
+  .slot em { font-style: normal; font-weight: 700; padding: .15em .8em; border-radius: 99px; border: 2px solid #000; }
+  .taken .slot em { background: var(--marigold); }
+  .slot i { position: absolute; right: .9rem; top: .9rem; }
+  i { flex: none; display: block; width: 2.5rem; height: 2.5rem; }
+  .who { padding: .8rem; border-radius: 1.1rem; background: #1a1a1a; border: 2px solid #1a1a1a; min-height: 17em; transition: border-color 200ms ease; } .who.won { border-color: var(--marigold); }
+  h3 { font-family: var(--title); font-weight: var(--title-w); letter-spacing: var(--title-track); font-size: 1.2em; display: flex; align-items: center; justify-content: space-between; min-height: 2.5rem; white-space: nowrap; }
+  ol { display: grid; gap: .55em; margin-top: .5em; line-height: 1.35; }
+  ol :global(li) { transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out); } @starting-style { ol :global(li) { opacity: 0; transform: translateY(8px); } }
+  ol :global(code) { display: inline-block; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .82em; color: var(--marigold); overflow-wrap: anywhere; } ol :global(.no) { color: #ff7a7a; font-weight: 600; }
+  button { min-height: 3.2rem; border-radius: 1rem; background: var(--marigold); color: #000; font-weight: 750; cursor: pointer; transition: transform 160ms var(--ease-out), opacity 160ms ease; } button:active { transform: scale(.98); } button[aria-disabled='true'] { opacity: .45; cursor: default; }
+  .ball { position: absolute; left: 0; top: 0; width: 2.5rem; height: 2.5rem; transition: transform 550ms cubic-bezier(.77, 0, .175, 1); }
+  @media (max-width: 24rem) { .who { min-height: 18em; } h3 { font-size: 1.1em; } .who i { width: 2.1rem; } .slot b { font-size: 1.2em; } }
+  @media (min-width: 40rem) { .demo { padding: 1.4em; gap: 1em; border-radius: 2.2rem; } .who { padding: 1.1em 1.3em; min-height: 13.5em; } .slot { padding: 1em 1.3em; } }
+  @media (prefers-reduced-motion: reduce) { .ball { transition: none; } ol :global(li) { transition: none; } }
+</style>
+<script>
+  const demo = document.querySelector<HTMLElement>('[data-demo]')!;
+  const get = <T extends Element>(q: string) => demo.querySelector<T>(q)!;
+  const ball = get<SVGElement>('[data-ball]'), go = get<HTMLButtonElement>('[data-go]'), state = get<HTMLElement>('[data-state]'), say = get<HTMLElement>('[data-say]');
+  const rests = [...demo.querySelectorAll<HTMLElement>('[data-rest]')], who = [...demo.querySelectorAll<HTMLElement>('[data-who]')];
+  const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  let at = 0, busy = false, turn = 0;
+
+  function place(smooth = true) {
+    const r = rests[at].getBoundingClientRect(), d = demo.getBoundingClientRect();
+    ball.style.transitionDuration = smooth ? '' : '0s';
+    ball.style.transform = `translate(${r.left - d.left}px, ${r.top - d.top}px) rotate(${turn}deg)`;
+  }
+  const log = (k: number, html: string) => who[k].querySelector('[data-log]')!.insertAdjacentHTML('beforeend', `<li>${html}</li>`);
+  function reset() {
+    who.forEach((w) => { w.classList.remove('won'); w.querySelector('[data-log]')!.innerHTML = ''; });
+    demo.classList.remove('taken'); state.textContent = 'Open'; say.textContent = '';
+    at = 0; turn = 0; place();
+  }
+  go.addEventListener('click', async () => {
+    if (busy) return;
+    busy = true; go.setAttribute('aria-disabled', 'true');
+    if (at) { reset(); await wait(600); }
+    const first = Math.random() < 0.5 ? 0 : 1, second = 1 - first; // either request can reach the database first
+    log(0, 'Sends a booking'); log(1, 'Sends a booking');
+    await wait(900);
+    at = first + 1; turn = first ? 360 : -360; place();
+    log(first, 'Locks the slot row<br><code>SELECT … FOR UPDATE</code>'); log(second, 'Waits for the lock');
+    await wait(1500);
+    who[first].classList.add('won'); demo.classList.add('taken'); state.textContent = 'Pending';
+    log(first, 'Booking created');
+    await wait(1000);
+    log(second, '<span class="no">409: This slot is already being booked by another customer.</span>');
+    say.textContent = `Player ${first + 1} got the slot. Player ${second + 1} was told that it is already being booked.`;
+    go.textContent = 'Try again'; go.removeAttribute('aria-disabled'); busy = false;
+  });
+  place(false);
+  new ResizeObserver(() => place(false)).observe(demo);
+</script>

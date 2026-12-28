@@ -1,0 +1,23 @@
+---
+// What talks to what
+---
+<div class="map" role="img" aria-label="The React app talks to the Django REST API over HTTP and Server-Sent Events. The API stores data in PostgreSQL and uses Firebase for push notifications, SMTP for email and Appwrite for images. A nightly job writes new slots to PostgreSQL.">
+  <div class="box"><b>React app</b>Players, court owners, admins</div>
+  <div class="wire"><span>HTTP, live events</span></div>
+  <div class="box main"><b>Django REST API</b>Daphne server, JWT login</div>
+  <div class="wire"><span>transactions</span></div>
+  <div class="box"><b>PostgreSQL</b>Slots, bookings, payments</div>
+  <div class="uses"><span class="note">The API also uses</span><i>Firebase push</i><i>SMTP email</i><i>Appwrite images</i></div>
+  <div class="job"><span class="note">Writes new slots</span><i>Nightly job</i></div>
+</div>
+<style>
+  .map { display: grid; gap: 0; line-height: 1.35; }
+  .box { display: grid; align-content: center; padding: 1em 1.2em; border-radius: 1.1rem; border: 2px solid #000; } .box b { font-size: 1.15em; font-weight: 750; } .main { background: #000; color: #fff; }
+  .wire { position: relative; display: grid; place-items: center start; height: 3.4rem; padding-left: 3.2rem; font-weight: 600; font-size: .95em; } .wire::before { content: ''; position: absolute; left: 1.9rem; top: 0; bottom: 0; width: 3px; background: #000; }
+  .uses, .job { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.2rem; } .note { width: 100%; font-weight: 600; } i { font-style: normal; font-weight: 650; padding: .4em .95em; border-radius: 99px; background: #ececec; } .job i { background: var(--marigold); }
+  @media (min-width: 64rem) {
+    .map { grid-template-columns: minmax(0, 5fr) minmax(5.5rem, 2.2fr) minmax(0, 5fr) minmax(5.5rem, 2.2fr) minmax(0, 5fr); }
+    .wire { height: auto; padding: 0 .4em; place-items: center; text-align: center; font-size: .85em; line-height: 1.2; align-content: center; } .wire::before { left: 0; right: 0; top: calc(50% - 1.5px); bottom: auto; width: auto; height: 3px; } .wire span { transform: translateY(calc(-50% - .5em)); }
+    .uses { grid-column: 3 / span 2; } .job { grid-column: 5; align-content: start; }
+  }
+</style>

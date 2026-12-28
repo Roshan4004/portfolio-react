@@ -1,0 +1,12 @@
+---
+// Tools with their logos, in groups
+import { logos, drawn } from '../data/logos';
+const { groups } = Astro.props as { groups: { group: string; items: string[] }[] };
+---
+<ul class="groups">{groups.map((g) => <li><h3>{g.group}</h3><ul>{g.items.map((i) => <li><svg viewBox="0 0 24 24" class:list={{ drawn: !logos[i] }} aria-hidden="true" set:html={logos[i] ?? drawn[i]} />{i}</li>)}</ul></li>)}</ul>
+<style>
+  .groups { display: grid; gap: 1.6rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5em), 1fr)); }
+  h3 { font-family: var(--title); font-weight: var(--title-w); letter-spacing: var(--title-track); font-size: 1.15em; margin-bottom: .6em; }
+  ul ul { display: grid; gap: .6em; } ul ul li { display: flex; align-items: center; gap: .55em; font-weight: 600; }
+  svg { flex: none; width: 1.35em; height: 1.35em; fill: currentColor; } .drawn { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+</style>

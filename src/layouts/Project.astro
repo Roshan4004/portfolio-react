@@ -1,0 +1,87 @@
+---
+// Every project page: menu bar, title with cover, the parts, then the next project
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Base from './Base.astro';
+import { profile } from '../data/site';
+interface Props {
+  title: string; line: string; when: string; code?: string; live?: string;
+  cover: ImageMetadata; coverAlt: string; shot: ImageMetadata; shotAlt: string;
+  next: { title: string; slug: string };
+}
+const { title, line, when, code, live, cover, coverAlt, shot, shotAlt, next } = Astro.props;
+const nav = ['About', 'Skills', 'Projects', 'Experience', 'Contact'];
+---
+<Base title={`${title}, a project by ${profile.name}`} description={line} skip={{ to: '#main', text: 'Skip to the project' }}>
+  <header class="bar">
+    <a class="me" href="/">{profile.name}</a>
+    <nav aria-label="Main">{nav.map((n) => <a href={`/#${n.toLowerCase()}`} aria-current={n === 'Projects' ? 'true' : undefined}>{n}</a>)}<a href={profile.cv}>CV</a></nav>
+    <button class="open" type="button" popovertarget="menu">Menu</button>
+  </header>
+  <nav id="menu" popover aria-label="Main menu">
+    <button type="button" class="close" popovertarget="menu" popovertargetaction="hide">Close</button>
+    {nav.map((n) => <a href={`/#${n.toLowerCase()}`}>{n}</a>)}<a href={profile.cv}>CV</a>
+  </nav>
+
+  <main id="main">
+    <div class="top">
+      <div>
+        <p class="when">{when}</p>
+        <h1>{title}</h1>
+        <p class="line">{line}</p>
+        <p class="acts">
+          {live && <a class="btn" href={live} target="_blank" rel="noopener">Open the site</a>}
+          {code && <a class:list={['btn', { line: live }]} href={code} target="_blank" rel="noopener">Read the code</a>}
+        </p>
+      </div>
+      <Image class="cover" src={cover} alt={coverAlt} widths={[300, 500, 779]} sizes="(max-width: 56rem) 50vw, 26vw" loading="eager" />
+    </div>
+    <Image class="shot" src={shot} alt={shotAlt} widths={[640, 1100, shot.width]} sizes="(max-width: 56rem) 92vw, 88vw" loading="eager" />
+    <slot />
+  </main>
+
+  <a class="next" href={`/projects/${next.slug}`}><span>Next project</span><b>{next.title}<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" /><path d="M14 24h19M25 15.500l8.500 8.500-8.500 8.500" /></svg></b></a>
+  <footer><small>© {new Date().getFullYear()} {profile.name}</small><a href="/#contact">Contact</a></footer>
+</Base>
+
+<style>
+  :global(html) { --p: clamp(1.25rem, 5vw, 6rem); }
+  .bar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; height: 4rem; padding-inline: var(--p); background: #fff; }
+  .me { font-family: var(--head); font-weight: var(--head-w); letter-spacing: var(--head-track); font-size: 1.3rem; line-height: 1; }
+  .bar nav { display: none; gap: clamp(.9rem, 2vw, 2rem); font-weight: 600; }
+  .bar nav a { padding-block: .75rem; border-bottom: 3px solid transparent; } .bar nav a[aria-current] { border-color: currentColor; }
+  .open { min-height: 3rem; padding: 0 .85rem; margin-right: -.85rem; font-weight: 650; font-size: 1.05rem; }
+  #menu { inset: 0; width: 100%; height: 100%; padding: 5.5rem 1.25rem 2rem; background: #000; color: #fff; }
+  #menu:popover-open { display: grid; align-content: start; }
+  #menu a { display: flex; align-items: center; min-height: 4.25rem; border-bottom: 2px solid #2b2b2b; font-family: var(--head); font-weight: var(--head-w); letter-spacing: var(--head-track); font-size: 2rem; line-height: 1; }
+  .close { position: absolute; right: .5rem; top: .5rem; min-height: 3rem; padding: 0 .85rem; font-weight: 650; font-size: 1.05rem; }
+
+  main { display: block; padding: 1.5rem var(--p) 0; font-size: clamp(1.0625rem, 1.3vw, 1.5rem); }
+  .top { display: grid; gap: 1.5rem; }
+  h1 { font-size: clamp(2.4rem, 11.5vw, 3.6rem); line-height: 1; }
+  .when { font-weight: 600; color: #5c5c5c; margin-bottom: .5rem; }
+  .line { font-size: 1.25em; line-height: 1.4; margin-block: .9rem 1.4rem; max-width: 26em; }
+  .acts { display: flex; flex-wrap: wrap; gap: .7rem; }
+  .btn { display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.4rem; border-radius: 99px; font-weight: 650; background: #000; color: #fff; border: 2px solid #000; transition: transform 160ms var(--ease-out); }
+  .btn:active { transform: scale(.97); } .btn.line { background: none; color: #000; }
+  .cover { width: min(56vw, 15rem); height: auto; justify-self: center; }
+  .shot { width: 100%; height: auto; margin-top: 2rem; border-radius: 1.2rem; box-shadow: 0 0 0 2px #000; }
+
+  .next { display: block; margin-top: clamp(4rem, 8vw, 8rem); padding: clamp(2.5rem, 5vw, 5rem) var(--p); background: #000; color: #fff; }
+  .next span { display: block; font-weight: 600; color: #b0b0b0; margin-bottom: .6rem; }
+  .next b { font-family: var(--head); font-weight: var(--head-w); letter-spacing: var(--head-track); font-size: clamp(2.1rem, 6vw, 5.5rem); line-height: 1; }
+  .next svg { display: inline-block; width: .74em; height: .74em; margin-left: .24em; vertical-align: -.05em; transition: transform 160ms var(--ease-out); }
+  .next circle { fill: var(--marigold); } .next path { fill: none; stroke: #000; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  footer { display: flex; justify-content: space-between; align-items: center; padding: 0 var(--p) 1rem; background: #000; color: #b0b0b0; } footer a { padding-block: .6rem; text-decoration: underline; text-underline-offset: 4px; }
+  footer small { font-size: .9rem; }
+
+  @media (min-width: 56rem) {
+    .bar nav { display: flex; } .open { display: none; } .me { font-size: 1.625rem; }
+    main { padding-top: 2.5vw; }
+    .top { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4vw; }
+    h1 { font-size: clamp(3.4rem, 7.4vw, 8.5rem); }
+    .cover { width: min(24vw, 25rem); }
+    .shot { margin-top: 3vw; border-radius: 2rem; }
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { .next:hover svg { transform: translateX(.12em); } }
+</style>
