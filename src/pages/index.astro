@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import EndsButton from '../components/EndsButton.astro';
 import StudyMitraMap from '../components/StudyMitraMap.astro';
 import ProjectTitle from '../components/ProjectTitle.astro';
 import TradingChart from '../components/TradingChart.astro';
@@ -34,6 +35,7 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
       <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a href={profile.cv}>CV</a>
     </nav>
     <button class="open" type="button" popovertarget="menu">Menu</button>
+    <EndsButton />
   </header>
   <nav id="menu" popover aria-label="Main menu">
     <button type="button" class="close" popovertarget="menu" popovertargetaction="hide">Close</button>
@@ -264,7 +266,8 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
 
 <style>
   /* ---------- phone first: screens stack and scroll down ---------- */
-  :global(.side) .bar nav { right: clamp(2rem, 5vw, 6rem); }
+  :global(.side) .bar nav { right: calc(clamp(2rem, 5vw, 6rem) + 3.2rem); }
+  .bar :global(.ends) { position: absolute; right: .75rem; top: .5rem; } :global(.side) .bar :global(.ends) { right: calc(clamp(2rem, 5vw, 6rem) - .5rem); }
   .bar { position: fixed; inset: 0 0 auto; z-index: 40; height: 4rem; background: #fff; color: #000; pointer-events: none; }
   .bar.on-dark { background: #000; color: #fff; }
   :global(.side) .bar { background: none; color: #fff; mix-blend-mode: difference; }
@@ -406,6 +409,7 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
   #menu a { display: flex; align-items: center; justify-content: space-between; min-height: 4.25rem; border-bottom: 2px solid #2b2b2b; font-family: var(--head); font-weight: var(--head-w); letter-spacing: var(--head-track); font-size: 2rem; line-height: 1; }
   #menu a[aria-current]::after { content: ''; width: 1rem; height: 1rem; border-radius: 50%; background: var(--marigold); }
   .open, .close { position: absolute; right: .5rem; top: .5rem; min-height: 3rem; padding: 0 .85rem; font-weight: 650; font-size: 1.05rem; pointer-events: auto; }
+  .open { right: 3.4rem; }
   @media (max-width: 55.99rem), (max-height: 31.99rem) { .bar nav { display: none; } .open { display: block; } }
 
   /* ---------- wide screens: the whole site goes sideways ---------- */

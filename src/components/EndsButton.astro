@@ -1,0 +1,24 @@
+---
+// One small button in the menu bar. Top half of the page: points down and goes to the end. Bottom half: points up and goes to the top
+---
+<button type="button" class="ends" data-ends aria-label="Go to the end of the page">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.800" /><path d="M12 7v10M7.700 12.800 12 17l4.300-4.200" /></svg>
+</button>
+<style>
+  .ends { flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; cursor: pointer; pointer-events: auto; }
+  svg { width: 2rem; height: 2rem; fill: none; stroke: currentColor; stroke-width: 1.700; stroke-linecap: round; stroke-linejoin: round; transition: transform 160ms var(--ease-out); } .ends:active svg { transform: scale(.92); }
+  path { transform-origin: 12px 12px; transition: transform 250ms cubic-bezier(.77, 0, .175, 1); } .up path { transform: rotate(180deg); }
+  @media (prefers-reduced-motion: reduce) { path { transition: none; } }
+</style>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-ends]')!, root = document.documentElement;
+  const room = () => root.scrollHeight - innerHeight;
+  let up = false;
+  function look() {
+    const now = scrollY > room() / 2;
+    if (now === up) return;
+    up = now; button.classList.toggle('up', up); button.setAttribute('aria-label', up ? 'Go to the top of the page' : 'Go to the end of the page');
+  }
+  button.addEventListener('click', () => scrollTo({ top: up ? 0 : room(), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+  addEventListener('scroll', look, { passive: true }); addEventListener('resize', look); look();
+</script>

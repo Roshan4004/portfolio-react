@@ -40,9 +40,6 @@ const pages = all<HTMLElement>('.panel').map((el) => ({
   rest: 0, end: 0, extra: 0, // scroll positions: page has landed, page starts being covered
 }));
 
-// Front edge of an arriving page. Set in .env: straight, or card (small round corners)
-const card = import.meta.env.PUBLIC_EDGE === 'card';
-
 type Stop = { at: number; x: number; y: number; size: number; roll: number; lift?: boolean };
 let stops: Stop[] = [];
 let ready = { from: 0, to: 1 }; // where the ball turns into the Send button
@@ -130,7 +127,7 @@ const covered = (k: number, pos: number) => (k === pages.length - 1 ? 0 : clamp(
 
 // Rounding of the front edge, away = how far the page still has to travel (0 = landed)
 function corners(fromRight: boolean, away: number) {
-  if (!away || !card) return '';
+  if (!away) return '';
   const r = Math.min(1, away * 8) * (side ? Math.min(vh * 0.07, 64) : 32);
   return fromRight ? `${r}px 0 0 ${r}px` : `${r}px ${r}px 0 0`;
 }
