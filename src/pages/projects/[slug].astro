@@ -19,14 +19,14 @@ const facts = (slug: string): Facts => {
   const pick = (k: keyof Facts) => own?.[k] ?? home?.[k];
   return { title: pick('title'), line: pick('line'), when: pick('when'), code: pick('code'), live: pick('live') };
 };
-const { cover, coverAlt, shot, shotAlt, tools, next } = entry.data;
+const { cover, coverAlt, shot, shotAlt, facts: numbers, tools, next } = entry.data;
 const { title, line, when, code, live } = facts(entry.id);
 if (!title || !line || !when) throw new Error(`${entry.id}.mdx needs title, line and when`);
 const nextTitle = facts(next).title;
 if (!nextTitle) throw new Error(`${entry.id}.mdx: there is no project called "${next}"`);
 const { Content } = await render(entry);
 ---
-<Project {title} {line} {when} {code} {live} {cover} {coverAlt} {shot} {shotAlt} next={{ title: nextTitle, slug: next }}>
+<Project {title} {line} {when} {code} {live} {cover} {coverAlt} {shot} {shotAlt} facts={numbers} next={{ title: nextTitle, slug: next }}>
   <Content components={blocks} />
   <Part title="Built with"><Kit groups={Object.entries(tools).map(([group, items]) => ({ group, items }))} /></Part>
 </Project>

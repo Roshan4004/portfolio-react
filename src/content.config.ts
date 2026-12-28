@@ -15,8 +15,10 @@ const projects = defineCollection({
       live: z.url().optional(),
       cover: image(),
       coverAlt: z.string(),
-      shot: image(),
-      shotAlt: z.string(),
+      // The big picture. Without it, anything written before the first <Part> sits there
+      shot: image().optional(),
+      shotAlt: z.string().optional(),
+      facts: z.array(z.string()).optional(), // short facts under the line, like a number of endpoints
       tools: z.record(z.string(), z.array(z.string())),
       next: z.string(), // slug of the next project
     }),

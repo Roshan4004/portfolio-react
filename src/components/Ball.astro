@@ -1,0 +1,11 @@
+---
+// The marigold ball. Scripts find it with [data-ball]
+const pent = (cx: number, cy: number, r: number, turn: number) =>
+  Array.from({ length: 5 }, (_, i) => { const a = ((turn + i * 72) * Math.PI) / 180; return `${(cx + r * Math.sin(a)).toFixed(1)},${(cy - r * Math.cos(a)).toFixed(1)}`; }).join(' ');
+const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (d * Math.PI) / 180; return { d, x: 36 + 33 * Math.sin(a), y: 36 - 33 * Math.cos(a), sx: 36 + 11 * Math.sin(a), sy: 36 - 11 * Math.cos(a) }; });
+---
+<svg class={Astro.props.class} data-ball viewBox="0 0 72 72" aria-hidden="true">
+  <circle cx="36" cy="36" r="36" fill="#ffb000" /><clipPath id="ball-edge"><circle cx="36" cy="36" r="36" /></clipPath>
+  <g clip-path="url(#ball-edge)" stroke="#000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><polygon points={pent(36, 36, 10.5, 0)} />{rim.map((r) => <><line x1={r.sx} y1={r.sy} x2={r.x} y2={r.y} stroke-width="2.2" /><polygon points={pent(r.x, r.y, 11, r.d + 36)} /></>)}</g>
+  <circle cx="36" cy="36" r="34" fill="none" stroke="#ffb000" stroke-width="4" />
+</svg>

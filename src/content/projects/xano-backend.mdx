@@ -1,0 +1,76 @@
+---
+# Title, line and date come from src/data/site.ts, because this project is on the home page
+cover: ../../assets/projects/xano-cover.webp
+coverAlt: "Xano backend architecture: audit, document, safety and action log modules on one login and RBAC layer"
+facts: [Written in XanoScript, 240+ API endpoints, 137 tables]
+tools:
+  Platform: [Xano, XanoScript]
+  API: [REST, JWT]
+next: neptravelblog
+---
+import ModuleMap from '../../components/xano/ModuleMap.astro';
+import AccessTree from '../../components/xano/AccessTree.astro';
+
+<ModuleMap />
+
+<Part title="RBAC by location">
+
+<AccessTree />
+
+- A role is given at one level: plant, location, zone or equipment
+- Access goes down to everything below that level
+- Lists are filtered in the database query, so blocked records never leave the server
+
+</Part>
+
+<Part title="Approval engine">
+
+<Steps
+  items={[
+    ['Created', 'Someone submits a document, an incident or an audit.'],
+    ['Rule check', 'Rules pick the workflow, by department or severity for example.'],
+    ['Notified', 'The approvers of this step: a user, a role or a group.'],
+    ['Decision', 'All of them must approve, or a majority. It depends on the step.'],
+    ['Approved', 'The last step is done and the item is approved.'],
+  ]}
+  back="More steps left: the next approvers are notified. One rejection: the item is rejected."
+/>
+
+- One engine for safety, documents and audits
+- Workflows are saved in tables and can be changed in the settings
+
+</Part>
+
+<Part title="Login and tokens">
+
+<Events
+  items={[
+    ['access_token', 'JWT, valid for 5 minutes.'],
+    ['refresh_token', 'Valid for 7 days. The database only keeps its SHA-256 hash.'],
+    ['session', 'Tied to a device. It can be revoked, and then the token stops working.'],
+    ['rotation', 'In its last 24 hours, the refresh token is replaced with a new one.'],
+  ]}
+/>
+
+</Part>
+
+<Part title="Checks on every request">
+
+<Flow
+  label="Every request goes through a session check, then an RBAC check, and only then reaches the data. A failed session check returns 401, a failed RBAC check returns 403."
+  boxes={[
+    { name: 'Session check', text: 'Active, not expired, right user' },
+    { name: 'RBAC check', text: 'Role at this level or above', main: true },
+    { name: 'Data', text: 'Only the allowed records' },
+  ]}
+  wires={['valid', 'allowed']}
+  below={[
+    { under: 1, note: 'Session check fails', items: ['401 Unauthorized'], hot: true },
+    { under: 2, note: 'RBAC check fails', items: ['403 Forbidden'], hot: true },
+  ]}
+/>
+
+- Both are XanoScript middlewares: `session_validate.xs` and `rbac_check.xs`
+- Endpoints, shared functions and scheduled tasks are written in XanoScript too
+
+</Part>

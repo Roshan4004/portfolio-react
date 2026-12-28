@@ -5,11 +5,11 @@ import type { ImageMetadata } from 'astro';
 import Base from './Base.astro';
 import { profile } from '../data/site';
 interface Props {
-  title: string; line: string; when: string; code?: string; live?: string;
-  cover: ImageMetadata; coverAlt: string; shot: ImageMetadata; shotAlt: string;
+  title: string; line: string; when: string; facts?: string[]; code?: string; live?: string;
+  cover: ImageMetadata; coverAlt: string; shot?: ImageMetadata; shotAlt?: string;
   next: { title: string; slug: string };
 }
-const { title, line, when, code, live, cover, coverAlt, shot, shotAlt, next } = Astro.props;
+const { title, line, when, facts, code, live, cover, coverAlt, shot, shotAlt, next } = Astro.props;
 const nav = ['About', 'Skills', 'Projects', 'Experience', 'Contact'];
 ---
 <Base title={`${title}, a project by ${profile.name}`} description={line} skip={{ to: '#main', text: 'Skip to the project' }}>
@@ -29,14 +29,15 @@ const nav = ['About', 'Skills', 'Projects', 'Experience', 'Contact'];
         <p class="when">{when}</p>
         <h1>{title}</h1>
         <p class="line">{line}</p>
-        <p class="acts">
+        {facts && <ul class="facts">{facts.map((f) => <li>{f}</li>)}</ul>}
+        {(live || code) && <p class="acts">
           {live && <a class="btn" href={live} target="_blank" rel="noopener">Open the site</a>}
           {code && <a class:list={['btn', { line: live }]} href={code} target="_blank" rel="noopener">Read the code</a>}
-        </p>
+        </p>}
       </div>
       <Image class="cover" src={cover} alt={coverAlt} widths={[300, 500, 779]} sizes="(max-width: 56rem) 50vw, 26vw" loading="eager" />
     </div>
-    <Image class="shot" src={shot} alt={shotAlt} widths={[640, 1100, shot.width]} sizes="(max-width: 56rem) 92vw, 88vw" loading="eager" />
+    {shot && <Image class="shot" src={shot} alt={shotAlt ?? ''} widths={[640, 1100, shot.width]} sizes="(max-width: 56rem) 92vw, 88vw" loading="eager" />}
     <slot />
   </main>
 
@@ -61,10 +62,11 @@ const nav = ['About', 'Skills', 'Projects', 'Experience', 'Contact'];
   h1 { font-size: clamp(2.4rem, 11.5vw, 3.6rem); line-height: 1; }
   .when { font-weight: 600; color: #5c5c5c; margin-bottom: .5rem; }
   .line { font-size: 1.25em; line-height: 1.4; margin-block: .9rem 1.4rem; max-width: 26em; }
+  .facts { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.4rem; } .facts li { font-weight: 650; padding: .3em .95em; border-radius: 99px; background: #ececec; }
   .acts { display: flex; flex-wrap: wrap; gap: .7rem; }
   .btn { display: inline-flex; align-items: center; min-height: 3rem; padding: 0 1.4rem; border-radius: 99px; font-weight: 650; background: #000; color: #fff; border: 2px solid #000; transition: transform 160ms var(--ease-out); }
   .btn:active { transform: scale(.97); } .btn.line { background: none; color: #000; }
-  .cover { width: min(56vw, 15rem); height: auto; justify-self: center; }
+  .cover { width: min(56vw, 15rem); height: auto; justify-self: center; border-radius: 1.2rem; }
   .shot { width: 100%; height: auto; margin-top: 2rem; border-radius: 1.2rem; box-shadow: 0 0 0 2px #000; }
 
   .next { display: block; margin-top: clamp(4rem, 8vw, 8rem); padding: clamp(2.5rem, 5vw, 5rem) var(--p); background: #000; color: #fff; }

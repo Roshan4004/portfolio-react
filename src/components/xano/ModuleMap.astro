@@ -1,0 +1,27 @@
+---
+// The whole backend in four layers: login, what is shared, the modules, and the action log they feed
+const shared = [['RBAC', 'Who can open what'], ['Approval engine', 'Who has to approve'], ['Settings', 'Lists and options of each company']];
+const modules = [['Safety and risk', 'corrective actions'], ['Audits and inspections', 'findings'], ['Document control', 'review tasks'], ['Equipment and calibration', 'maintenance tasks'], ['Tickets and knowledge base', 'support requests']];
+---
+<div class="map">
+  <div class="row dark"><b>Users and companies</b><span>Multi-tenant: every company has its own users and data</span></div>
+  <i></i>
+  <div class="row"><h2>Shared by every module</h2><ul class="three">{shared.map(([n, t]) => <li><b>{n}</b><span>{t}</span></li>)}</ul></div>
+  <i></i>
+  <div class="row"><h2>Modules</h2><ul class="five">{modules.map(([n, t]) => <li><b>{n}</b><span>Sends {t}</span></li>)}</ul></div>
+  <i></i>
+  <div class="row hot"><b>Action log</b><span>Tasks from every module in one place</span></div>
+</div>
+<style>
+  .map { margin-top: 2rem; padding: 1rem; border-radius: 1.6rem; box-shadow: 0 0 0 2px #000; line-height: 1.3; }
+  .row { padding: 1em 1.1em; border-radius: 1.1rem; background: #ececec; } .dark { background: #000; color: #fff; } .hot { background: var(--marigold); }
+  h2 { font-family: var(--text); font-weight: 600; letter-spacing: 0; font-size: 1em; margin-bottom: .7em; }
+  b { display: block; font-size: 1.15em; font-weight: 750; } span { display: block; margin-top: .15em; }
+  ul { display: grid; gap: .5rem; } li { padding: .8em 1em; border-radius: .9rem; background: #fff; }
+  i { display: block; width: 3px; height: 1.3rem; background: #000; margin-inline: auto; }
+  @media (min-width: 40rem) { .three { grid-template-columns: repeat(3, 1fr); } .five { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 56rem) {
+    .map { margin-top: 3vw; padding: 1.8em; border-radius: 2rem; } .row { padding: 1.3em 1.5em; } i { height: 1.8rem; }
+    ul { gap: .8rem; } .five { grid-template-columns: repeat(5, 1fr); } .five b { min-height: 2.6em; }
+  }
+</style>

@@ -7,7 +7,10 @@ export default defineConfig({
   site: 'https://roshangtm.com.np',
   integrations: [mdx(), sitemap()],
   // Addresses from the old site keep working
-  redirects: { '/projects/bookmyfutsal-booking-engine': '/projects/bookmyfutsal' },
+  redirects: {
+    '/projects/bookmyfutsal-booking-engine': '/projects/bookmyfutsal',
+    '/projects/xano-saas-rbac-architecture': '/projects/xano-backend',
+  },
   vite: { plugins: [tailwindcss()] },
   devToolbar: { enabled: false },
 });
