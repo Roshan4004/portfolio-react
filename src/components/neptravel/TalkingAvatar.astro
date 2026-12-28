@@ -1,0 +1,96 @@
+---
+// The avatar clip with its mouth shapes. The bars and the lit shape use the blog's own timings (src/data/avatar.ts)
+import Ball from '../Ball.astro';
+import { subtitles, visemes } from '../../data/avatar';
+const length = 24.27; // seconds
+// Mouth drawings: width, height, corner, and what shows inside. `open` sets the bar height
+const mouths: Record<string, { w: number; h: number; r: number; teeth?: 'top' | 'both'; tongue?: boolean; open: number }> = {
+  PP: { w: 30, h: 3, r: 1.5, open: 0.14 },
+  FF: { w: 28, h: 7, r: 3.5, teeth: 'top', open: 0.3 },
+  TH: { w: 28, h: 11, r: 5.5, teeth: 'top', tongue: true, open: 0.42 },
+  kk: { w: 32, h: 10, r: 5, teeth: 'both', open: 0.38 },
+  I: { w: 36, h: 13, r: 6.5, teeth: 'top', open: 0.55 },
+  U: { w: 13, h: 13, r: 6.5, open: 0.5 },
+  O: { w: 21, h: 23, r: 10.5, open: 0.8 },
+  AA: { w: 32, h: 26, r: 12, teeth: 'top', tongue: true, open: 1 },
+};
+const bars = visemes.map(([t, v], i) => ({ x: (t / length) * 100, w: (((visemes[i + 1]?.[0] ?? length) - t) / length) * 100, h: mouths[v].open * 100 }));
+---
+<div class="demo" data-avatar data-length={length}>
+  <video src="/media/avatar-lipsync.mp4" poster="/media/avatar-lipsync.webp" width="640" height="640" playsinline preload="metadata" aria-label="3D avatar reading a post about Lumbini, in English and then in Nepali"></video>
+  <div class="side">
+    <h3 id="mouth-title">Mouth shape now</h3>
+    <ul aria-labelledby="mouth-title">
+      {Object.entries(mouths).map(([name, m]) => <li data-shape={name} class:list={{ on: name === 'PP' }}>
+        <svg viewBox="0 0 44 30" aria-hidden="true">
+          <clipPath id={`m-${name}`}><rect x={22 - m.w / 2} y={15 - m.h / 2} width={m.w} height={m.h} rx={m.r} /></clipPath>
+          <rect class="lip" x={22 - m.w / 2} y={15 - m.h / 2} width={m.w} height={m.h} rx={m.r} />
+          <g clip-path={`url(#m-${name})`}>
+            {m.teeth && <rect class="teeth" x="0" y={15 - m.h / 2} width="44" height={m.teeth === 'both' ? m.h : m.h * 0.34} />}
+            {m.teeth === 'both' && <path class="gap" d="M0 15h44" />}
+            {m.tongue && <ellipse class="tongue" cx="22" cy={15 + m.h / 2} rx={m.w * 0.34} ry={m.h * 0.34} />}
+          </g>
+        </svg>
+        <span>{name}</span>
+      </li>)}
+    </ul>
+    <p class="said"><b data-lang>English</b><span data-sub>{subtitles[0][2]}</span></p>
+  </div>
+  <div class="line">
+    <svg class="bars" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">{bars.map((b) => <rect x={b.x} y={100 - b.h} width={Math.max(b.w - 0.12, 0.1)} height={b.h} />)}</svg>
+    <Ball class="ball" />
+    <input type="range" min="0" max={length} step="0.1" value="0" aria-label="Position in the clip" />
+  </div>
+  <button type="button" data-play>Play with sound</button>
+</div>
+<style>
+  .demo { display: grid; gap: 1rem; padding: 1rem; border-radius: 1.8rem; background: #000; color: #fff; }
+  video { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 1.1rem; background: #1a1a1a; }
+  .side { display: grid; gap: .8rem; align-content: start; }
+  h3 { font-family: var(--title); font-weight: var(--title-w); letter-spacing: var(--title-track); font-size: 1.2em; }
+  ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+  li { display: grid; justify-items: center; gap: .1rem; padding: .55rem .2rem .45rem; border-radius: .9rem; background: #1a1a1a; color: #b8b8b8; font-weight: 650; line-height: 1.2; } li.on { background: var(--marigold); color: #000; }
+  li svg { width: min(100%, 3.6rem); height: auto; } .lip { fill: #000; stroke: #b8b8b8; stroke-width: 2.5; } li.on .lip { stroke: #000; } .teeth { fill: #fff; } .gap { stroke: #000; stroke-width: 1.5; } .tongue { fill: #ff7a7a; }
+  .said { min-height: 6.4em; line-height: 1.45; } .said b { display: block; color: var(--marigold); font-weight: 700; } .said span { font-weight: 600; font-size: 1.1em; font-family: var(--text), 'Noto Sans Devanagari', 'Kohinoor Devanagari', 'Nirmala UI', sans-serif; }
+  .line { position: relative; height: 4.6rem; } .bars { position: absolute; inset: 0 0 1.5rem; width: 100%; height: 3.1rem; } .bars rect { fill: #5a5a5a; }
+  .line :global(.ball) { position: absolute; left: 0; bottom: 0; width: 1.8rem; height: 1.8rem; pointer-events: none; }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .line:has(input:focus-visible) { outline: 3px solid var(--marigold); outline-offset: 4px; border-radius: 6px; }
+  button { min-height: 3.2rem; border-radius: 1rem; background: var(--marigold); color: #000; font-weight: 750; cursor: pointer; transition: transform 160ms var(--ease-out); } button:active { transform: scale(.98); }
+  @media (min-width: 40rem) {
+    .demo { grid-template-columns: 1fr 1fr; padding: 1.4em; gap: 1.2em; border-radius: 2.2rem; } .line, button { grid-column: 1 / -1; }
+    .said { min-height: 6.4em; }
+  }
+  @media (min-width: 72rem) { .said { min-height: 0; } }
+</style>
+<script>
+  import { subtitles, visemes } from '../../data/avatar';
+  const root = document.querySelector<HTMLElement>('[data-avatar]')!, get = <T extends Element>(q: string) => root.querySelector<T>(q)!;
+  const video = get<HTMLVideoElement>('video'), play = get<HTMLButtonElement>('[data-play]'), seek = get<HTMLInputElement>('input'), ball = get<SVGElement>('[data-ball]'), track = get<HTMLElement>('.line');
+  const lang = get<HTMLElement>('[data-lang]'), sub = get<HTMLElement>('[data-sub]'), shapes = [...root.querySelectorAll<HTMLElement>('[data-shape]')], bars = [...root.querySelectorAll<SVGRectElement>('.bars rect')];
+  const length = Number(root.dataset.length);
+  let shape = 0, line = 0;
+
+  function show(t: number) {
+    const s = Math.max(0, visemes.findLastIndex((v) => v[0] <= t)), l = Math.max(0, subtitles.findLastIndex((x) => x[0] <= t));
+    if (s !== shape) {
+      shapes.forEach((el) => el.classList.toggle('on', el.dataset.shape === visemes[s][1]));
+      bars.forEach((b, i) => { b.style.fill = i <= s ? '#ffb000' : ''; }); // the part already spoken
+      shape = s;
+    }
+    if (l !== line) { line = l; lang.textContent = subtitles[l][1]; sub.textContent = subtitles[l][2]; }
+    const room = track.clientWidth, size = parseFloat(getComputedStyle(ball).width), x = Math.min(1, t / length) * room;
+    ball.style.transform = `translateX(${Math.min(room - size, Math.max(0, x - size / 2))}px) rotate(${(x / size) * 114}deg)`;
+  }
+  function run() {
+    show(video.currentTime);
+    if (document.activeElement !== seek || !video.paused) seek.value = String(video.currentTime);
+    if (!video.paused) requestAnimationFrame(run);
+  }
+  play.addEventListener('click', () => { if (video.paused) video.play().catch(() => {}); else video.pause(); });
+  video.addEventListener('click', () => play.click());
+  video.addEventListener('play', () => { play.textContent = 'Pause'; run(); });
+  video.addEventListener('pause', () => { play.textContent = video.ended ? 'Play again' : 'Play with sound'; });
+  video.addEventListener('seeked', () => show(video.currentTime));
+  seek.addEventListener('input', () => { video.currentTime = Number(seek.value); show(Number(seek.value)); });
+  new ResizeObserver(() => show(video.currentTime)).observe(track);
+</script>

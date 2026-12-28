@@ -13,8 +13,8 @@ const projects = defineCollection({
       when: z.string().optional(),
       code: z.url().optional(),
       live: z.url().optional(),
-      cover: image(),
-      coverAlt: z.string(),
+      cover: image().optional(), // logo or small picture beside the title
+      coverAlt: z.string().optional(),
       // The big picture. Without it, anything written before the first <Part> sits there
       shot: image().optional(),
       shotAlt: z.string().optional(),

@@ -1,0 +1,72 @@
+---
+# Title, line, date and links come from src/data/site.ts, because this project is on the home page
+shot: ../../assets/projects/neptravelblog-post.webp
+shotAlt: A blog post with the 3D avatar open beside it, ready to read it aloud
+facts: [60+ posts, Narration in English and Nepali]
+tools:
+  Backend: [Django, Celery, Redis, Cloudinary]
+  AI and voice: [Gemini, FLUX images, Google TTS, Rhubarb Lip Sync]
+  Avatar: [React, R3F, Ready Player Me]
+next: thefabgen
+---
+import TalkingAvatar from '../../components/neptravel/TalkingAvatar.astro';
+
+<Part title="The talking avatar">
+
+<TalkingAvatar />
+
+- Rhubarb Lip Sync turns each audio file into a list of mouth shapes with start and end times
+- Its 9 shapes are matched to 8 Oculus visemes on the 3D model
+- React Three Fiber checks the audio time on every frame and moves the mouth to the right shape
+
+</Part>
+
+<Part title="How a post is made">
+
+<Steps
+  items={[
+    ['Text', 'Gemini writes about one place in Nepal. It gets the old titles, so it picks a new topic.'],
+    ['Picture', 'Gemini also writes the image prompt. FLUX, an image model, makes the picture.'],
+    ['Voice', 'Gemini translates the post to Nepali. Google TTS reads both versions.'],
+    ['Lip sync', 'A second server runs Rhubarb on the audio and returns the timings.'],
+    ['Publish', 'Audio and timings are uploaded, and the post is sent to the blog.'],
+  ]}
+/>
+
+- Celery runs all of this in the background, with Redis as the queue
+- It’s a separate service, so the blog stays fast while a post is being made
+
+</Part>
+
+<Part title="On the blog">
+<Columns>
+
+### Readers
+
+- Choose English or Nepali and let the avatar read the post
+- Search posts by title or place
+- Like and comment
+
+### Writers
+
+- Sign up with a code sent by email
+- Write posts in a rich text editor
+- Edit and delete their own posts
+
+</Columns>
+</Part>
+
+<Part title="How it fits together">
+
+<Flow
+  label="The Celery worker makes each post and sends it to the Django blog over a REST API. The blog sends the post, audio and mouth timings to the browser, where the 3D avatar reads it. The worker also calls Gemini, FLUX, Google TTS, a Rhubarb server and Cloudinary."
+  boxes={[
+    { name: 'Celery worker', text: 'Makes the post, audio and timings', main: true },
+    { name: 'Django blog', text: 'Posts, users, comments' },
+    { name: 'Browser', text: 'Blog page and 3D avatar' },
+  ]}
+  wires={['REST API', 'audio, timings']}
+  below={[{ under: 1, note: 'The worker also uses', items: ['Gemini', 'FLUX', 'Google TTS', 'Rhubarb server', 'Cloudinary'] }]}
+/>
+
+</Part>

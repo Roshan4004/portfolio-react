@@ -10,6 +10,7 @@ export default defineConfig({
   redirects: {
     '/projects/bookmyfutsal-booking-engine': '/projects/bookmyfutsal',
     '/projects/xano-saas-rbac-architecture': '/projects/xano-backend',
+    '/projects/neptravelblog-ai-avatar': '/projects/neptravelblog',
   },
   vite: { plugins: [tailwindcss()] },
   devToolbar: { enabled: false },
