@@ -1,0 +1,71 @@
+---
+# Title, line, date and link come from src/data/site.ts, because this project is on the home page
+shot: ../../assets/projects/fabgen-live.webp
+shotAlt: thefabgen home page, with one section sliding over the other
+facts: ["Full-Stack Developer, now Lead Developer"]
+tools:
+  Frontend: [React, Tailwind CSS, Framer Motion]
+  Backend: [Strapi, Node.js, SQLite, Mailchimp]
+  Hosting: [AWS EC2, Nginx, PM2]
+next: studymitra
+---
+import PublishDemo from '../../components/fabgen/PublishDemo.astro';
+
+<Part title="Publishing a blog">
+
+<PublishDemo />
+
+- A Strapi hook runs each time a blog is published
+- The email stays a draft in Mailchimp, so the owner can check it before sending
+
+</Part>
+
+<Part title="On the website">
+<Columns>
+
+### Readers
+
+- Read blogs, with category and reading time
+- Send in a story or a video
+- Sign up for the newsletter
+
+### Owner
+
+- Write and publish blogs in Strapi
+- Read every story in the admin panel
+- Get an email when a story comes in
+
+</Columns>
+
+- On the home page, each section shrinks while the next one slides over it
+
+</Part>
+
+<Part title="Move to AWS">
+
+<Events
+  items={[
+    ['EC2', 'Runs the Strapi backend, which was on Strapi Cloud before.'],
+    ['Nginx', 'Takes the HTTPS requests and passes them to Strapi.'],
+    ['PM2', 'Keeps Strapi running and starts it again after a reboot.'],
+    ['Certbot', 'Renews the HTTPS certificate automatically.'],
+    ['Alerts', 'Warn when the AWS cost goes up.'],
+  ]}
+/>
+
+</Part>
+
+<Part title="How it fits together">
+
+<Flow
+  label="The React website calls the backend over HTTPS. Nginx passes the requests to Strapi, which runs on AWS EC2. Strapi also uses SQLite, Mailchimp and email."
+  boxes={[
+    { name: 'Website', text: 'React pages' },
+    { name: 'Nginx', text: 'HTTPS, on EC2' },
+    { name: 'Strapi', text: 'Blogs, stories and admin panel', main: true },
+  ]}
+  wires={['REST API', 'proxy']}
+  below={[{ under: 3, note: 'Strapi also uses', items: ['Mailchimp', 'SQLite', 'Email'] }]}
+/>
+
+</Part>

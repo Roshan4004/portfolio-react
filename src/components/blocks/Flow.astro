@@ -8,6 +8,7 @@ interface Props {
 }
 const { label, boxes, wires, below = [] } = Astro.props;
 const col = (box: number) => box * 2 - 1;
+const last = below.length === 1 && below[0].under === boxes.length; // too narrow under the last box, so it takes the whole row
 const cols = boxes.map(() => 'minmax(0, 5fr)').join(' minmax(5.5rem, 2.2fr) ');
 ---
 <div class="map" role="img" aria-label={label} style={`--cols: ${cols}`}>
@@ -15,7 +16,7 @@ const cols = boxes.map(() => 'minmax(0, 5fr)').join(' minmax(5.5rem, 2.2fr) ');
     <div class:list={['box', { main: b.main }]}><b>{b.name}</b>{b.text}</div>
     {i < boxes.length - 1 && <div class="wire"><span>{wires[i]}</span></div>}
   </>)}
-  {below.map((g, i) => <div class:list={['uses', { hot: g.hot }]} style={`--at: ${col(g.under)} / ${below[i + 1] ? col(below[i + 1].under) : -1}`}><span class="note">{g.note}</span>{g.items.map((t) => <i>{t}</i>)}</div>)}
+  {below.map((g, i) => <div class:list={['uses', { hot: g.hot, row: last }]} style={`--at: ${col(g.under)} / ${below[i + 1] ? col(below[i + 1].under) : -1}`}><span class="note">{g.note}</span>{g.items.map((t) => <i>{t}</i>)}</div>)}
 </div>
 <style>
   .map { display: grid; gap: 0; line-height: 1.35; }
@@ -26,5 +27,6 @@ const cols = boxes.map(() => 'minmax(0, 5fr)').join(' minmax(5.5rem, 2.2fr) ');
     .map { grid-template-columns: var(--cols); }
     .wire { height: auto; padding: 0 .4em; place-items: center; text-align: center; font-size: .85em; line-height: 1.2; align-content: center; } .wire::before { left: 0; right: 0; top: calc(50% - 1.5px); bottom: auto; width: auto; height: 3px; } .wire span { transform: translateY(calc(-50% - .5em)); }
     .uses { grid-column: var(--at); align-content: start; }
+    .row { grid-column: 1 / -1; justify-content: flex-end; align-items: center; } .row .note { width: auto; margin-right: .5rem; }
   }
 </style>

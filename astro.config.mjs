@@ -11,6 +11,7 @@ export default defineConfig({
     '/projects/bookmyfutsal-booking-engine': '/projects/bookmyfutsal',
     '/projects/xano-saas-rbac-architecture': '/projects/xano-backend',
     '/projects/neptravelblog-ai-avatar': '/projects/neptravelblog',
+    '/projects/thefabgen-community-platform': '/projects/thefabgen',
   },
   vite: { plugins: [tailwindcss()] },
   devToolbar: { enabled: false },
