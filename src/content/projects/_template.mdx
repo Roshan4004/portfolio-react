@@ -1,0 +1,84 @@
+---
+# HOW TO ADD A PROJECT
+# 1. Copy this file. The file name is the address: my-project.mdx opens at /projects/my-project
+# 2. Put the pictures in src/assets/projects and change the texts below
+# 3. Remove what you don't need. Files that start with _ are not published
+title: My project
+line: What it does, in one sentence.
+when: Jan 2027
+code: https://github.com/roshan4004/my-project
+live: https://example.com # remove this line if there is no live site
+cover: ../../assets/projects/bookmyfutsal-logo.webp
+coverAlt: My project logo
+shot: ../../assets/projects/bookmyfutsal-home.webp
+shotAlt: What the big screenshot shows
+tools: # names from src/data/logos.ts get a logo, others show as text
+  Backend: [Django, PostgreSQL]
+  Frontend: [React]
+next: bookmyfutsal # the project that the link at the bottom opens
+---
+{/* A custom piece: make a component, import it here, and put it inside any Part.
+import SlotDemo from '../../components/futsal/SlotDemo.astro'; */}
+
+<Part title="Who uses it">
+<Columns>
+
+### Players
+
+- One point
+- Another point
+
+### Owners
+
+- One point
+
+</Columns>
+</Part>
+
+<Part title="Main technical part">
+
+- One point
+- Another point
+
+![What the picture shows](../../assets/projects/bookmyfutsal-slots.webp)
+
+</Part>
+
+<Part title="Steps">
+
+<Steps
+  items={[
+    ['First', 'What happens.'],
+    ['Second', 'What happens next.'],
+    ['Third', 'How it ends.'],
+  ]}
+  back="Optional: when it goes back to the first step."
+/>
+
+</Part>
+
+<Part title="Events or endpoints">
+
+<Events
+  items={[
+    ['some_name', 'What it does.'],
+    ['another_name', 'What it does.'],
+  ]}
+/>
+
+</Part>
+
+<Part title="How it fits together">
+
+<Flow
+  label="The app talks to the API over HTTP. The API stores data in the database."
+  boxes={[
+    { name: 'App', text: 'Who uses it' },
+    { name: 'API', text: 'What runs it', main: true },
+    { name: 'Database', text: 'What it stores' },
+  ]}
+  wires={['HTTP', 'queries']}
+  below={[{ under: 2, note: 'The API also uses', items: ['Email', 'File storage'] }]}
+/>
+
+</Part>

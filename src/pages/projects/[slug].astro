@@ -1,0 +1,32 @@
+---
+// Builds one page for every file in src/content/projects
+import { getCollection, render } from 'astro:content';
+import Project from '../../layouts/Project.astro';
+import Part from '../../components/blocks/Part.astro';
+import Kit from '../../components/blocks/Kit.astro';
+import { blocks } from '../../components/blocks';
+import { projects } from '../../data/site';
+
+export async function getStaticPaths() {
+  return (await getCollection('projects')).map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const all = await getCollection('projects');
+type Facts = { title?: string; line?: string; when?: string; code?: string; live?: string };
+const facts = (slug: string): Facts => {
+  const own = all.find((e) => e.id === slug)?.data;
+  const home = Object.values(projects).find((p) => p.slug === slug) as Facts | undefined;
+  const pick = (k: keyof Facts) => own?.[k] ?? home?.[k];
+  return { title: pick('title'), line: pick('line'), when: pick('when'), code: pick('code'), live: pick('live') };
+};
+const { cover, coverAlt, shot, shotAlt, tools, next } = entry.data;
+const { title, line, when, code, live } = facts(entry.id);
+if (!title || !line || !when) throw new Error(`${entry.id}.mdx needs title, line and when`);
+const nextTitle = facts(next).title;
+if (!nextTitle) throw new Error(`${entry.id}.mdx: there is no project called "${next}"`);
+const { Content } = await render(entry);
+---
+<Project {title} {line} {when} {code} {live} {cover} {coverAlt} {shot} {shotAlt} next={{ title: nextTitle, slug: next }}>
+  <Content components={blocks} />
+  <Part title="Built with"><Kit groups={Object.entries(tools).map(([group, items]) => ({ group, items }))} /></Part>
+</Project>

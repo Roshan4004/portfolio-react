@@ -1,16 +1,10 @@
 ---
-// The life of one booking, from an open slot to a finished game
-const steps = [
-  ['Open', 'The slot can be booked.'],
-  ['Pending', 'A player books it. Nobody else can take it now.'],
-  ['Payment requested', 'The court owner can ask for a payment first.'],
-  ['Booked', 'The owner accepts, or checks the payment proof.'],
-  ['Completed', 'The game is over and the player can review the court.'],
-];
+// Steps in order, sideways on big screens. `back` is the grey line below: when it returns to the first step
+const { items, back } = Astro.props as { items: [name: string, text: string][]; back?: string };
 ---
 <div>
-  <ol>{steps.map(([name, text]) => <li><h3>{name}</h3><p>{text}</p></li>)}</ol>
-  <p class="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3" /></svg>Not paid within 30 minutes, or cancelled: the slot goes back to Open.</p>
+  <ol style={`--n: ${items.length}`}>{items.map(([name, text]) => <li><h3>{name}</h3><p>{text}</p></li>)}</ol>
+  {back && <p class="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3" /></svg>{back}</p>}
 </div>
 <style>
   ol { display: grid; }
@@ -20,7 +14,7 @@ const steps = [
   .back { display: flex; gap: .7em; align-items: center; padding: .8em 1.1em; border-radius: 1rem; background: #ececec; font-weight: 600; line-height: 1.35; }
   svg { flex: none; width: 1.5em; height: 1.5em; fill: none; stroke: #000; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
   @media (min-width: 64rem) {
-    ol { grid-template-columns: repeat(5, 1fr); } li { padding: 2rem 1.2em 1.4em 0; } li::before { top: 0; } li p { font-size: .92em; }
+    ol { grid-template-columns: repeat(var(--n), 1fr); } li { padding: 2rem 1.2em 1.4em 0; } li::before { top: 0; } li p { font-size: .92em; }
     li:not(:last-child)::after { left: 0; right: 0; top: calc(.575rem - 1.5px); bottom: auto; width: auto; height: 3px; } h3 { font-size: 1.05em; }
   }
 </style>

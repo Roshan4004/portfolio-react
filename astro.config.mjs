@@ -1,10 +1,11 @@
 import { defineConfig } from 'astro/config';
+import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   site: 'https://roshangtm.com.np',
-  integrations: [sitemap()],
+  integrations: [mdx(), sitemap()],
   // Addresses from the old site keep working
   redirects: { '/projects/bookmyfutsal-booking-engine': '/projects/bookmyfutsal' },
   vite: { plugins: [tailwindcss()] },

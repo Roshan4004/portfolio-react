@@ -1,0 +1,111 @@
+---
+# Title, line, date and links come from src/data/site.ts, because this project is on the home page
+cover: ../../assets/projects/bookmyfutsal-logo.webp
+coverAlt: BookMyFutsal logo
+shot: ../../assets/projects/bookmyfutsal-home.webp
+shotAlt: BookMyFutsal home page with court search and courts near you
+tools:
+  Backend: [Django, Django REST, PostgreSQL]
+  Frontend: [React, Tailwind CSS]
+  Services: [AWS EC2, Firebase, Appwrite]
+next: xano-backend
+---
+import SlotDemo from '../../components/futsal/SlotDemo.astro';
+import Week from '../../components/futsal/Week.astro';
+
+<Part title="Who uses it">
+<Columns>
+
+### Players
+
+- Search courts by location and price
+- See free slots and book one
+- Upload the payment proof
+- Review the court after the game
+
+### Court owners
+
+- Set opening hours and prices
+- Accept bookings and check payments
+- Block slots for maintenance
+- See bookings and revenue on a dashboard
+
+### Admins
+
+- Approve new court owners
+- Moderate reviews
+
+</Columns>
+</Part>
+
+<Part title="No double booking">
+
+<SlotDemo />
+
+- The API locks the slot’s row in PostgreSQL before it creates a booking
+- A second request waits for the lock, then sees that the slot is taken
+- Bookings that owners add by hand use the same lock
+
+</Part>
+
+<Part title="Steps of a booking">
+
+<Steps
+  items={[
+    ['Open', 'The slot can be booked.'],
+    ['Pending', 'A player books it. Nobody else can take it now.'],
+    ['Payment requested', 'The court owner can ask for a payment first.'],
+    ['Booked', 'The owner accepts, or checks the payment proof.'],
+    ['Completed', 'The game is over and the player can review the court.'],
+  ]}
+  back="Not paid within 30 minutes, or cancelled: the slot goes back to Open."
+/>
+
+![Booking page: pick a day, then one of the free slots](../../assets/projects/bookmyfutsal-slots.webp)
+
+</Part>
+
+<Part title="Slots for 7 days">
+
+<Week />
+
+- A nightly job creates one-hour slots from each court’s weekly opening hours
+- If a night was missed, the next run fills the gap
+- The price is saved on the slot, so a later price change doesn’t affect it
+
+![Owner dashboard with today’s slots, bookings, rating and revenue](../../assets/projects/bookmyfutsal-dashboard.webp)
+
+</Part>
+
+<Part title="Live updates">
+
+- Server-Sent Events: the browser keeps one connection open and the server tells it what changed
+- Push notifications with Firebase, and email, for people who are not on the site
+
+<Events
+  items={[
+    ['bookings_changed', 'Players: their own bookings. Owners: bookings at their court.'],
+    ['slots_changed', 'Players and owners, when a slot is taken, freed or blocked.'],
+    ['notifications_changed', 'Everyone, for their own notifications.'],
+  ]}
+/>
+
+</Part>
+
+<Part title="How it fits together">
+
+<Flow
+  label="The React app talks to the Django REST API over HTTP and Server-Sent Events. The API stores data in PostgreSQL and uses Firebase for push notifications, SMTP for email and Appwrite for images. A nightly job writes new slots to PostgreSQL."
+  boxes={[
+    { name: 'React app', text: 'Players, court owners, admins' },
+    { name: 'Django REST API', text: 'Daphne server, JWT login', main: true },
+    { name: 'PostgreSQL', text: 'Slots, bookings, payments' },
+  ]}
+  wires={['HTTP, live events', 'transactions']}
+  below={[
+    { under: 2, note: 'The API also uses', items: ['Firebase push', 'SMTP email', 'Appwrite images'] },
+    { under: 3, note: 'Writes new slots', items: ['Nightly job'], hot: true },
+  ]}
+/>
+
+</Part>

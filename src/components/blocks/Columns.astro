@@ -1,0 +1,9 @@
+---
+// Small headings side by side, each with its own list
+---
+<div class="cols"><slot /></div>
+<style>
+  .cols :global(h3) { font-family: var(--title); font-weight: var(--title-w); letter-spacing: var(--title-track); font-size: 1.3em; margin-bottom: .6em; }
+  .cols :global(ul + h3) { margin-top: 1.8rem; }
+  @media (min-width: 64rem) { .cols { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: 2.5vw; } .cols :global(ul + h3) { margin-top: 0; } }
+</style>

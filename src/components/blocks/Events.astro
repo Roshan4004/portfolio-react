@@ -1,0 +1,10 @@
+---
+// Black box with names on the left and what they mean on the right
+const { items } = Astro.props as { items: [name: string, text: string][] };
+---
+<dl>{items.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}</dl>
+<style>
+  dl { display: grid; border-radius: 1.2rem; background: #000; color: #fff; padding: .4em 1.3em; } div { display: grid; gap: .15em 1.5em; padding: .9em 0; } div + div { border-top: 2px solid #2b2b2b; }
+  dt { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .92em; color: var(--marigold); overflow-wrap: anywhere; } dd { line-height: 1.4; }
+  @media (min-width: 64rem) { div { grid-template-columns: 15em 1fr; align-items: baseline; } }
+</style>

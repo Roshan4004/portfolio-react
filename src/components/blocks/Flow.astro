@@ -1,0 +1,30 @@
+---
+// Boxes joined by lines: what talks to what. `below` puts small tags under a box
+interface Props {
+  label: string; // the whole drawing in words, for screen readers
+  boxes: { name: string; text: string; main?: boolean }[];
+  wires: string[]; // words on the lines, one fewer than the boxes
+  below?: { under: number; note: string; items: string[]; hot?: boolean }[]; // under: 1 is the first box
+}
+const { label, boxes, wires, below = [] } = Astro.props;
+const col = (box: number) => box * 2 - 1;
+const cols = boxes.map(() => 'minmax(0, 5fr)').join(' minmax(5.5rem, 2.2fr) ');
+---
+<div class="map" role="img" aria-label={label} style={`--cols: ${cols}`}>
+  {boxes.map((b, i) => <>
+    <div class:list={['box', { main: b.main }]}><b>{b.name}</b>{b.text}</div>
+    {i < boxes.length - 1 && <div class="wire"><span>{wires[i]}</span></div>}
+  </>)}
+  {below.map((g, i) => <div class:list={['uses', { hot: g.hot }]} style={`--at: ${col(g.under)} / ${below[i + 1] ? col(below[i + 1].under) : -1}`}><span class="note">{g.note}</span>{g.items.map((t) => <i>{t}</i>)}</div>)}
+</div>
+<style>
+  .map { display: grid; gap: 0; line-height: 1.35; }
+  .box { display: grid; align-content: center; padding: 1em 1.2em; border-radius: 1.1rem; border: 2px solid #000; } .box b { font-size: 1.15em; font-weight: 750; } .main { background: #000; color: #fff; }
+  .wire { position: relative; display: grid; place-items: center start; height: 3.4rem; padding-left: 3.2rem; font-weight: 600; font-size: .95em; } .wire::before { content: ''; position: absolute; left: 1.9rem; top: 0; bottom: 0; width: 3px; background: #000; }
+  .uses { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.2rem; } .note { width: 100%; font-weight: 600; } i { font-style: normal; font-weight: 650; padding: .4em .95em; border-radius: 99px; background: #ececec; } .hot i { background: var(--marigold); }
+  @media (min-width: 64rem) {
+    .map { grid-template-columns: var(--cols); }
+    .wire { height: auto; padding: 0 .4em; place-items: center; text-align: center; font-size: .85em; line-height: 1.2; align-content: center; } .wire::before { left: 0; right: 0; top: calc(50% - 1.5px); bottom: auto; width: auto; height: 3px; } .wire span { transform: translateY(calc(-50% - .5em)); }
+    .uses { grid-column: var(--at); align-content: start; }
+  }
+</style>
