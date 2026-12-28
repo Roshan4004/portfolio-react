@@ -1,7 +1,11 @@
 ---
 import '../styles/global.css';
+import text from '@fontsource-variable/gabarito/files/gabarito-latin-wght-normal.woff2?url';
+import head from '@fontsource/bagel-fat-one/files/bagel-fat-one-latin-400-normal.woff2?url';
 interface Props { title: string; description: string; skip?: { to: string; text: string } }
 const { title, description, skip = { to: '#projects', text: 'Skip to my projects' } } = Astro.props;
+// The full address of this page and of the picture that chats and social sites show for a link
+const address = new URL(Astro.url.pathname.replace(/(index)?(\.html)?\/?$/, ''), Astro.site).href, share = new URL('/share.jpg', Astro.site).href;
 // Set in .env: 1+3 (bubbly big headings) or 3 (clean everywhere)
 const font = import.meta.env.PUBLIC_FONT === '3' ? 'clean' : 'mix';
 ---
@@ -12,8 +16,21 @@ const font = import.meta.env.PUBLIC_FONT === '3' ? 'clean' : 'mix';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {(font === 'mix' ? [text, head] : [text]).map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={address} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Roshan Gautam" />
+    <meta property="og:url" content={address} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={share} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Roshan Gautam, Backend Systems Engineer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="robots" content="noindex" />{/* keeps search engines away. Take this line out on the day the site goes live */}
   </head>
   <body>
     <a href={skip.to} class="skip">{skip.text}</a>
