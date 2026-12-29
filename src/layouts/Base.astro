@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import MouseDot from '../components/MouseDot.astro';
 import text from '@fontsource-variable/gabarito/files/gabarito-latin-wght-normal.woff2?url';
 import head from '@fontsource/bagel-fat-one/files/bagel-fat-one-latin-400-normal.woff2?url';
 interface Props { title: string; description: string; skip?: { to: string; text: string } }
@@ -32,5 +33,6 @@ const address = new URL(Astro.url.pathname.replace(/(index)?(\.html)?\/?$/, ''),
   <body>
     <a href={skip.to} class="skip">{skip.text}</a>
     <slot />
+    <MouseDot />
   </body>
 </html>

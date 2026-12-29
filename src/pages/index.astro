@@ -45,7 +45,7 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
   <div class="stage" data-stage>
     <div class="view">
       <main class="track" data-track>
-        <svg class="ball" data-ball viewBox="0 0 72 72" aria-hidden="true">
+        <svg class="ball" data-ball data-kick viewBox="0 0 72 72" aria-hidden="true">
           <circle cx="36" cy="36" r="36" fill="#ffb000" />
           <clipPath id="edge"><circle cx="36" cy="36" r="36" /></clipPath>
           <g data-marks clip-path="url(#edge)" stroke="#000" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
@@ -286,6 +286,7 @@ const rim = Array.from({ length: 5 }, (_, i) => i * 72).map((d) => { const a = (
   .in p + p { margin-top: .9rem; }
   .art { position: relative; z-index: 0; }
   .ball { position: absolute; left: 0; top: 0; width: 360px; height: 360px; z-index: 5; pointer-events: none; transform-origin: 0 0; visibility: hidden; will-change: transform; }
+  .ball g { transform-origin: 36px 36px; }
   .spot { display: block; width: 4rem; height: 4rem; }
   .dim { color: #5c5c5c; } .dark .dim { color: #b0b0b0; }
   h2 { font-size: clamp(2.1rem, 9.2vw, 3.2rem); line-height: 1; margin-bottom: 1.1rem; }

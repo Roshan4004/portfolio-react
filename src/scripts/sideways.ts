@@ -1,4 +1,5 @@
 import { subtitles, visemes } from '../data/avatar';
+import { kick, onBall } from './kick';
 // Page changes work like FabGen: the old page stays pinned and its content shrinks
 // while the next page slides over it. On wide screens the work pages come in from
 // the right and the others from below. On phones everything goes down.
@@ -253,6 +254,11 @@ const wake = () => { if (!frame) frame = requestAnimationFrame(() => { frame = 0
 
 const landing = (k: number) => clamp(pages[clamp(k, 0, pages.length - 1)].rest, 0, max);
 const goTo = (top: number) => scrollTo({ top, behavior: calm.matches ? 'auto' : 'smooth' });
+
+// A click on the ball makes it hop. Links and buttons under it keep working
+stage.addEventListener('click', (e) => {
+  if (!calm.matches && onBall(e.clientX, e.clientY) && !(e.target as Element).closest('a, button, input, textarea, label, video')) kick();
+});
 
 addEventListener('scroll', wake, { passive: true });
 addEventListener('resize', measure);

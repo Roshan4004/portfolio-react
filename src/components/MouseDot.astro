@@ -1,0 +1,50 @@
+---
+// A small dot that follows the mouse and gets bigger on links and buttons. Computers only.
+// It flips the colours under it: black on white pages, white on black pages
+---
+<i class="dot" data-dot aria-hidden="true"></i>
+<style>
+  .dot { position: fixed; left: -7px; top: -7px; z-index: 70; width: 14px; height: 14px; border-radius: 50%; background: #fff; mix-blend-mode: difference; opacity: 0; pointer-events: none; transition: opacity 160ms ease; }
+  .on-yellow { background: #000; mix-blend-mode: normal; } /* flipped yellow would be blue */
+</style>
+<script>
+  import { onBall } from '../scripts/kick';
+  const dot = document.querySelector<HTMLElement>('[data-dot]')!, root = document.documentElement;
+  const mouse = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const at = { x: 0, y: 0, k: 1 }, to = { x: 0, y: 0, k: 1 };
+  let shown = false, frame = 0, last = 0, press: Element | null = null, writing = false;
+
+  function look() {
+    const ball = !press && !writing && onBall(to.x, to.y), big = !!press || ball;
+    to.k = writing ? 0 : big ? 2.6 : 1;
+    const yellow = ball || (!!press && getComputedStyle(press).backgroundColor === 'rgb(255, 176, 0)');
+    dot.classList.toggle('on-yellow', yellow);
+    dot.style.opacity = !shown ? '0' : yellow ? '.3' : '1';
+    root.style.cursor = ball ? 'pointer' : '';
+  }
+  function step(now: number) {
+    const t = 1 - Math.exp(-Math.min(now - last, 50) / 60); // same speed on every screen
+    last = now;
+    at.x += (to.x - at.x) * t; at.y += (to.y - at.y) * t; at.k += (to.k - at.k) * t;
+    dot.style.transform = `translate3d(${at.x}px,${at.y}px,0) scale(${at.k})`;
+    frame = Math.abs(to.x - at.x) + Math.abs(to.y - at.y) > 0.1 || Math.abs(to.k - at.k) > 0.01 ? requestAnimationFrame(step) : 0;
+  }
+  const go = () => { look(); if (!frame) { last = performance.now(); frame = requestAnimationFrame(step); } };
+  const hide = () => { shown = false; go(); };
+
+  addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse' || !mouse.matches) return;
+    to.x = e.clientX; to.y = e.clientY;
+    if (!shown) { shown = true; at.x = to.x; at.y = to.y; }
+    go();
+  }, { passive: true });
+  // Also fires when the page scrolls under a mouse that stands still
+  addEventListener('pointerover', (e) => {
+    const el = e.target as Element;
+    press = el.closest('a, button, label, summary, input[type="radio"], input[type="range"]'); writing = !press && !!el.closest('input, textarea');
+    if (shown) go();
+  }, { passive: true });
+  addEventListener('scroll', () => { if (shown) go(); }, { passive: true });
+  root.addEventListener('pointerleave', hide);
+  mouse.addEventListener('change', hide);
+</script>
