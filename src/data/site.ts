@@ -109,6 +109,7 @@ export const projects = {
     ],
     tech: 'Django, PostgreSQL, React, AWS EC2',
     code: 'https://github.com/roshan4004/book-my-futsal',
+    live: 'https://book-my-futsal.netlify.app',
   },
   xano: {
     title: 'Manufacturing SaaS backend',
